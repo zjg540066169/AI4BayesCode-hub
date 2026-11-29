@@ -252,8 +252,10 @@ y ~ N(Xbeta, sigma^2) with Jeffreys prior p(sigma^2) propto 1/sigma^2</pre>
         <div class="install__lang">R</div>
 <pre><span class="com"># requires a C++17 compiler + Rcpp, RcppArmadillo</span>
 <span class="com"># (on Windows: the Rtools that matches your R version)</span>
-remotes::install_github(
-  <span class="lit">"zjg540066169/AI4BayesCode"</span>, subdir = <span class="lit">"r-pkg"</span>)
+remotes::install_git(
+  <span class="lit">"https://github.com/zjg540066169/AI4BayesCode.git"</span>,
+  subdir = <span class="lit">"r-pkg"</span>
+)
 <span class="com"># optional: posterior and bayesplot for the diagnostics,</span>
 <span class="com"># igraph for plot_dag(), jsonlite for contributed blocks</span>
 install.packages(c(<span class="lit">"posterior"</span>, <span class="lit">"bayesplot"</span>, <span class="lit">"igraph"</span>, <span class="lit">"jsonlite"</span>))
