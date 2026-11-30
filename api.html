@@ -208,7 +208,7 @@ Python  AI4BayesCode.doc(x)</pre>
         <p><code>x</code> is the loaded class, the class name as a string, or the path to the <code>.cpp</code> source. Python also accepts the loaded module.</p>
 
         <h3 id="example">ai4bayescode_example</h3>
-        <p>Compile and load a reference example by name, a one-line way to see a working sampler. R binds the class into the calling environment, so <code>new(GaussianLocationScale, ...)</code> works afterwards. Python returns the module, so keep the return value: <code>mod = AI4BayesCode.example("GaussianLocationScale")</code>, then <code>mod.GaussianLocationScale(...)</code>. See <code>ai4bayescode_list_examples()</code> for the full set.</p>
+        <p>Compile and load a reference example by name, a one-line way to see a working sampler. R binds the class into the calling environment, so <code>new(GaussianLocationScale, ...)</code> works afterwards. Python returns the module, so keep the return value: <code class="wrap-on-small">mod = AI4BayesCode.example("GaussianLocationScale")</code>, then <code>mod.GaussianLocationScale(...)</code>. See <code>ai4bayescode_list_examples()</code> for the full set.</p>
         <pre class="api__sig">R       ai4bayescode_example(name, env = parent.frame(), ...)
 Python  AI4BayesCode.example(name, *, rebuild=False, quiet=False)</pre>
         <p>R passes <code>...</code> on to <code>ai4bayescode_source</code>, so <code>rebuild</code> and <code>quiet</code> work there too.</p>

@@ -106,7 +106,7 @@ p code, li code {
   border-radius: 3px;
   font-size: .85em;
   color: rgb(var(--ink));
-  overflow-wrap: break-word;
+  white-space: nowrap;
 }
 
 /* ----- layout ----- */
@@ -827,6 +827,10 @@ a.tut-link:hover .tut-link__arrow { color: rgb(var(--accent)); }
   .site-nav__inner { height: auto; min-height: 4rem; flex-wrap: wrap; row-gap: 0; padding-top: .6rem; padding-bottom: .35rem; }
   .site-nav__links { flex-wrap: wrap; gap: .1rem; margin-left: -.35rem; }
   .site-nav__links a { padding: .5rem .35rem; }
+}
+/* the longest inline commands fit on one line from about 490px, so narrower screens let them wrap */
+@media (max-width: 520px) {
+  p code.wrap-on-small, li code.wrap-on-small { white-space: normal; overflow-wrap: break-word; }
 }
 
 /* clickable feature taglines (homepage hero) */
