@@ -185,7 +185,7 @@ git -C <span class="lit">"$HOME/.claude/skills/AI4BayesCode"</span> pull -q --ff
 <pre>git init -q <span class="lit">"$HOME/.agents/skills/AI4BayesCode"</span>
 git -C <span class="lit">"$HOME/.agents/skills/AI4BayesCode"</span> pull -q --ff-only https://github.com/zjg540066169/AI4BayesCode.git main
 <span class="com"># Restart Codex after installation.</span></pre>
-        <p class="install__note" style="margin-top:.75rem;">Restart Codex, then type <code>/Ai4bayescode</code> <span class="muted">(Codex lowercases the skill name, so only the first letter is capitalized)</span>.</p>
+        <p class="install__note" style="margin-top:.75rem;">Restart Codex, then type <code>/Ai4bayescode</code> or <code>$Ai4bayescode</code> <span class="muted">(Codex lowercases the skill name, so only the first letter is capitalized)</span>. Some Codex versions do not accept <code>/Ai4bayescode</code>.</p>
       </div>
 
       <div class="install__card" data-cat="emp">
@@ -208,7 +208,7 @@ git -C <span class="lit">"$HOME/.agents/skills/AI4BayesCode"</span> pull -q --ff
     </p>
 
     <p class="subtitle install__note">
-      Then launch it. Use the slash command in Claude Code / Codex,
+      Then launch it. Use the command below in Claude Code / Codex,
       or tell any other coding agent to <em>"Read AI4BayesCode/start.md first"</em>. The agent first
       asks what you want to
       do: &ldquo;generate a sampler&rdquo; (compose existing blocks for your model) or
@@ -216,7 +216,7 @@ git -C <span class="lit">"$HOME/.agents/skills/AI4BayesCode"</span> pull -q --ff
       &ldquo;generate a sampler&rdquo;, then describe your model in natural language,
       using plain typeable text (spell Greek out: <code>beta</code>, <code>sigma</code>):
     </p>
-<pre class="code-block"><span class="com"># Claude Code: /AI4BayesCode    ·    Codex: /Ai4bayescode</span>
+<pre class="code-block"><span class="com"># Claude Code: /AI4BayesCode    ·    Codex: /Ai4bayescode or $Ai4bayescode</span>
 <span class="com"># Cursor / other coding agent: "Read AI4BayesCode/start.md first"</span>
 <span class="com"># then choose "generate a sampler", and describe the model:</span>
 y ~ N(Xbeta, sigma^2) with Jeffreys prior p(sigma^2) propto 1/sigma^2</pre>
