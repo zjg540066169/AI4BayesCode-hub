@@ -65,6 +65,33 @@
 
 <hr class="divider" />
 
+<!-- ===== HOW IT WORKS ===== -->
+<section class="section" id="how-it-works">
+  <div class="container">
+    <p class="eyebrow">How it works</p>
+    <h2 class="mt-1">What happens after you describe your model.</h2>
+    <p class="subtitle mt-1">
+      AI4BayesCode first presents the parsed model and asks you to confirm it. The AI agent
+      then decomposes the model into modular blocks, builds a stateful sampler from them, and
+      validates the code before returning it. When a check fails, the agent revises the code
+      and validates it again.
+    </p>
+    <figure style="margin:1.75rem 0 0;">
+      <a href="assets/ai4bayescode-flowchart.svg" target="_blank" rel="noopener"
+         style="display:block; background:#fff; border:1px solid rgb(var(--rule)); border-radius:12px; padding:1rem;">
+        <img src="assets/ai4bayescode-flowchart.svg" width="1144" height="504" loading="lazy"
+             style="display:block; width:100%; height:auto;"
+             alt="The AI4BayesCode pipeline: a natural-language model description, pre-generation validation, sampler generation through model decomposition, block assignment and a stateful sampler, post-generation validation at three levels, and the validated sampler as output." />
+      </a>
+      <figcaption class="muted" style="margin-top:.6rem; font-size:.85rem;">
+        Click or tap the figure to open it full size.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<hr class="divider" />
+
 <!-- ===== EXAMPLES ===== -->
 <section class="section" id="examples">
   <div class="container">
@@ -99,7 +126,7 @@
           </div>
 <pre class="code-block" data-lang="r"><span class="fn">library</span>(<span class="ty">AI4BayesCode</span>)
 
-<span class="com"># the generated sampler is ./generated/BayesLinReg.cpp</span>
+<span class="com"># suppose the generated sampler is ./generated/BayesLinReg.cpp</span>
 <span class="fn">ai4bayescode_source</span>(<span class="lit">"./generated/BayesLinReg.cpp"</span>)
 <span class="fn">ai4bayescode_doc</span>(BayesLinReg)   <span class="com"># the constructor arguments</span>
 
@@ -119,7 +146,7 @@ hist &lt;- m$<span class="fn">get_history</span>()           <span class="com">#
 cur  &lt;- m$<span class="fn">get_current</span>()           <span class="com"># current draw</span></pre>
 <pre class="code-block is-hidden" data-lang="py"><span class="kw">import</span> <span class="ty">AI4BayesCode</span>
 
-<span class="com"># the generated sampler is ./generated/BayesLinReg.cpp</span>
+<span class="com"># suppose the generated sampler is ./generated/BayesLinReg.cpp</span>
 mod = <span class="ty">AI4BayesCode</span>.<span class="fn">source</span>(<span class="lit">"./generated/BayesLinReg.cpp"</span>)
 <span class="ty">AI4BayesCode</span>.<span class="fn">doc</span>(mod.BayesLinReg)   <span class="com"># the constructor arguments</span>
 
@@ -166,7 +193,7 @@ cur  = m.<span class="fn">get_current</span>()              <span class="com"># 
           </div>
 <pre class="code-block" data-lang="r"><span class="fn">library</span>(<span class="ty">AI4BayesCode</span>)
 
-<span class="com"># the generated sampler is ./generated/SpikeLaplace.cpp</span>
+<span class="com"># suppose the generated sampler is ./generated/SpikeLaplace.cpp</span>
 <span class="fn">ai4bayescode_source</span>(<span class="lit">"./generated/SpikeLaplace.cpp"</span>)
 <span class="fn">ai4bayescode_doc</span>(SpikeLaplace)   <span class="com"># the constructor arguments</span>
 
@@ -192,7 +219,7 @@ m$<span class="fn">step</span>(<span class="lit">10000</span>)
 <pre class="code-block is-hidden" data-lang="py"><span class="kw">import</span> <span class="ty">numpy</span> <span class="kw">as</span> np
 <span class="kw">import</span> <span class="ty">AI4BayesCode</span>
 
-<span class="com"># the generated sampler is ./generated/SpikeLaplace.cpp</span>
+<span class="com"># suppose the generated sampler is ./generated/SpikeLaplace.cpp</span>
 mod = <span class="ty">AI4BayesCode</span>.<span class="fn">source</span>(<span class="lit">"./generated/SpikeLaplace.cpp"</span>)
 <span class="ty">AI4BayesCode</span>.<span class="fn">doc</span>(mod.SpikeLaplace)   <span class="com"># the constructor arguments</span>
 
