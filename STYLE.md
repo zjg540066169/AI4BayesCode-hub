@@ -69,20 +69,37 @@ Spelling is American, including "catalog".
 
 ## Software is not a person
 
-Software, data, models, priors and chains take operational verbs: parses, decomposes, assigns,
-generates, writes, compiles, checks, updates, samples, draws, returns, reports, stores, reads,
-calls, uses, requires, runs.
+Every sentence makes clear who does the action.
 
-- They do not know, understand, decide, want, need, expect, remember, notice or find.
-- They do not tell, explain, suggest, answer, help, guide, hand back, walk you through or let you.
-- They do not live in, sit inside, carry, feed, hold onto, keep track of, try, struggle or get stuck.
+- When the reader does something (installs, compiles, runs, loads, checks, updates, chooses, pastes),
+  the subject is "you", or the sentence is an instruction.
+- The coding agent may be the subject of what it does in the session: it asks questions, reads files,
+  runs commands and writes the `.cpp` file. A company may be the subject of what it does, as in
+  "your LLM provider bills each call".
+- In instructions, packages, functions, commands, files, pages, options, steps, AI4BayesCode itself,
+  R, Python, git and pip are never the subject of an action verb. Use "is", "has" or "contains", a
+  passive sentence whose subject is the thing acted on, or "you ... with X".
+- In method descriptions, which say what a block or function computes, software, models and chains
+  may take operational verbs, as in a paper: parses, decomposes, assigns, updates, samples, draws,
+  proposes, returns. "This block updates β with a Gibbs step" is fine.
+- Nothing takes mental or social verbs: know, understand, decide, want, need, expect, remember,
+  notice, find, tell, explain, suggest, answer, help, guide, hand back, walk you through, let you.
+- Nothing takes body or place verbs: live in, sit inside, carry, feed, hold onto, keep track of,
+  try, struggle, get stuck.
 - AI4BayesCode and the agent may "ask", because the agent asks questions in the session. A function,
   file or argument does not ask.
 - Address the reader as "you".
 
 Common replacements:
 
-- "the sampler needs X" becomes "the sampler requires X".
+- "The R or Python package compiles your sampler and runs it" becomes "You compile and run your
+  sampler with the R or Python package".
+- "Steps 0 to 2 install AI4BayesCode" becomes "In Steps 0 to 2, you install AI4BayesCode".
+- "The commands require git" becomes "You need git to run the commands".
+- "The command creates an `AI4BayesCode` folder" becomes "You then have an `AI4BayesCode` folder there".
+- "If the check reports an error" becomes "If you see an error".
+- "The `doc()` call lists the arguments" becomes "In the output of `doc()`, you see the arguments".
+- "The API page lists every function" becomes "For the full list of functions, see the API page".
 - "lets you do Y" becomes "you can do Y".
 - "the data decide how many clusters" becomes "the number of clusters is inferred from the data".
 - "the chain gets stuck" becomes "the chain mixes poorly".
