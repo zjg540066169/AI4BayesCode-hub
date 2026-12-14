@@ -696,6 +696,11 @@ a.hero__meta-item:hover strong {
   margin: 0 0 1rem;
   overflow-x: auto;
 }
+/* the R/Python switch of the worked example on the API page, with the colors of the install pages */
+.api__switch .switch__btns { display: flex; gap: .4rem; margin-bottom: .75rem; }
+.api__switch [data-switch-panel].is-hidden { display: none; }
+.api__switch .lang-btn.is-active[data-switch-btn="r"]  { background: rgb(var(--c-prob)); border-color: rgb(var(--c-prob)); }
+.api__switch .lang-btn.is-active[data-switch-btn="py"] { background: rgb(var(--c-semi)); border-color: rgb(var(--c-semi)); }
 .api__params {
   font-family: 'Inter', sans-serif;
   font-size: .9rem;
