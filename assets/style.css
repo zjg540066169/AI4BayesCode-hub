@@ -108,6 +108,10 @@ p code, li code {
   color: rgb(var(--ink));
   white-space: nowrap;
 }
+/* assets/codewrap.js splits a code that would leave a long empty stretch at the end of the line before it */
+p code.cw-split, li code.cw-split { white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+code.cw-split .cw { white-space: nowrap; }
+p code.cw-free, li code.cw-free { white-space: normal; overflow-wrap: anywhere; }
 
 /* ----- layout ----- */
 .container {
