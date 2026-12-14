@@ -18,8 +18,9 @@
     /* Switch cards: the buttons at the top of a card choose which commands the card shows (like the R/Python switch on the homepage) */
     .switch__btns { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:1rem; }
     [data-switch-panel].is-hidden { display:none; }
-    /* every text link on this page has the same orange, whatever the color of its step */
-    a.accent { color:rgb(var(--c-param)); }
+    /* links to other websites (Rtools, MSYS2, git, PowerShell, Python, ...) are orange in every step;
+       links within the site, such as "Step 0", keep the color of their step */
+    a.accent[href^="http"] { color:rgb(var(--c-param)); }
     /* R and Python keep the colors that they have on the homepage */
     .switch__btns .lang-btn.is-active[data-switch-btn="r"]  { background:rgb(var(--c-prob)); border-color:rgb(var(--c-prob)); }
     .switch__btns .lang-btn.is-active[data-switch-btn="py"] { background:rgb(var(--c-semi)); border-color:rgb(var(--c-semi)); }
