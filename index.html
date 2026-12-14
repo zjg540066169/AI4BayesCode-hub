@@ -44,20 +44,20 @@
     </h1>
     <div class="features-v mt-3">
       <article class="feature-v" data-cat="param">
-        <h3 class="feature-v__tagline"><a href="#examples">From a natural-language model description to a runnable sampler.</a></h3>
-        <p class="feature-v__desc">Describe your model in natural language, with its likelihood and priors. AI4BayesCode parses the model description, selects built-in blocks for the model, and generates compiled code you can run from R, Python, or C++.</p>
+        <h3 class="feature-v__tagline"><a href="#examples">A natural-language model description becomes a runnable sampler.</a></h3>
+        <p class="feature-v__desc">Describe your model in natural language, with its likelihood and priors. AI4BayesCode parses the model description, assigns built-in blocks to the model, and generates code you can run from R, Python, or C++.</p>
       </article>
       <article class="feature-v" data-cat="emp">
-        <h3 class="feature-v__tagline"><a href="validation.html">Systematic validation, before and after.</a></h3>
-        <p class="feature-v__desc">Before writing any code, AI4BayesCode presents the parsed model and asks you to confirm that it matches the intended model. After code generation, the system checks that the sampler compiles and screens the code for bugs that compile and run but give a wrong posterior. It then runs the sampler on simulated data to confirm that the right posterior is recovered, and it reports <code>R-hat</code>, effective sample size (<code>ESS</code>), and posterior predictive checks.</p>
+        <h3 class="feature-v__tagline"><a href="validation.html">Systematic validation before and after code generation.</a></h3>
+        <p class="feature-v__desc">Before code generation, AI4BayesCode presents the parsed model and asks you to confirm that it matches the intended model. After code generation, the system checks that the sampler compiles, then screens the code for bugs that compile and run but give a wrong posterior. It then runs the sampler on simulated data to confirm that the right posterior is recovered, and reports <code>R-hat</code>, effective sample size (<code>ESS</code>), and posterior predictive checks.</p>
       </article>
       <article class="feature-v" data-cat="semi">
         <h3 class="feature-v__tagline"><a href="tutorial-stateful.html">Stateful sampler paradigm for composing existing samplers within larger MCMC procedures.</a></h3>
-        <p class="feature-v__desc">The stateful sampler paradigm is central to AI4BayesCode. Each block retains its internal state while its conditioning quantities change, so it continues sampling within a larger MCMC procedure without reinitialization. This paradigm enables modular sampling components, potentially developed by different contributors, to be composed coherently within larger MCMC procedures. The same paradigm also supports rapid model development and exploration.</p>
+        <p class="feature-v__desc">AI4BayesCode is built around the stateful sampler paradigm. Each block retains its internal state while its conditioning quantities change, so it continues sampling within a larger MCMC procedure without reinitialization. Because of this, blocks, potentially developed by different contributors, can be composed coherently within larger MCMC procedures. The same paradigm makes rapid model development and exploration possible.</p>
       </article>
       <article class="feature-v" data-cat="prob">
-        <h3 class="feature-v__tagline"><a href="blocks.html">An extensible system, open to new models and contributors.</a></h3>
-        <p class="feature-v__desc">AI4BayesCode is built to be extended. New kinds of models can be supported quickly by adding a block, so new methods can be incorporated into the system as they are developed. The block library is also open to contribution, so users can add their own blocks and grow the set of models the system can build.</p>
+        <h3 class="feature-v__tagline"><a href="blocks.html">An extensible system open to new models and contributors.</a></h3>
+        <p class="feature-v__desc">AI4BayesCode is designed to be extended. New kinds of models can be supported quickly by adding a block, so new methods can be added to the system as they are developed. The block library is also open to contribution. Users can add their own blocks, which grows the set of models AI4BayesCode can generate samplers for.</p>
       </article>
     </div>
   </section>
@@ -96,9 +96,9 @@
 <section class="section" id="examples">
   <div class="container">
     <p class="eyebrow">Examples</p>
-    <h2 class="mt-1">From model description to runnable chain.</h2>
+    <h2 class="mt-1">From a model description to a chain you can run.</h2>
     <p class="subtitle mt-1">
-      You describe your model in natural language, with priors and likelihood. AI4BayesCode builds the sampler, validates it, compiles it to C++, and provides R and Python bindings. Below are two short model descriptions and the samplers they produce.
+      You describe your model in natural language, with priors and likelihood. AI4BayesCode generates the sampler, validates it, and provides it as C++ source with R and Python bindings. Below are two short model descriptions and the samplers generated from them.
     </p>
 
     <div class="examples" style="margin-top:1.5rem;">
@@ -256,7 +256,7 @@ m.<span class="fn">step</span>(<span class="lit">10000</span>)
     <p class="eyebrow">Paper</p>
     <h2 class="mt-1">Read the paper.</h2>
     <p class="subtitle mt-1">
-      AI4BayesCode received a <a class="accent" href="https://statsupai.org/STAIX2026/awards.html" target="_blank" rel="noopener">Paper Award at STAI-X 2026</a>, and the full paper is available on <a class="accent" href="https://arxiv.org/abs/2605.18476" target="_blank" rel="noopener">arXiv</a>.
+      AI4BayesCode received a <a class="accent" href="https://statsupai.org/STAIX2026/awards.html" target="_blank" rel="noopener">Paper Award at STAI-X 2026</a>, and the full paper is on <a class="accent" href="https://arxiv.org/abs/2605.18476" target="_blank" rel="noopener">arXiv</a>.
       The benchmark suite of 136 models in the paper can be <a class="accent" href="assets/benchmark_suite.zip" download>downloaded</a>.
     </p>
   </div>
