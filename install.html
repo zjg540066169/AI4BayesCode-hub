@@ -180,7 +180,8 @@
       You can run the following commands in a terminal to install the AI4BayesCode skill for
       your coding agents (e.g., Claude Code, Codex). A chat-only LLM cannot use AI4BayesCode.
       Before installation, <a class="accent" href="https://git-scm.com/downloads" target="_blank" rel="noopener">git</a>
-      is required. On Windows, run the commands in PowerShell.
+      is required. On Windows, run the commands in
+      <a class="accent" href="https://learn.microsoft.com/powershell/scripting/overview" target="_blank" rel="noopener">PowerShell</a>.
     </p>
 
     <div class="install install--one">
@@ -275,13 +276,28 @@ mod = AI4BayesCode.example(<span class="lit">"GaussianLocationScale"</span>)</pr
     </div>
     <h3 class="step__title">Generate a sampler</h3>
 
-    <div class="subtitle install__note">
-      <p style="margin:0;">In your coding agent, start AI4BayesCode:</p>
-      <ul>
-        <li>Claude Code: type <code>/AI4BayesCode</code>.</li>
-        <li>Codex: type <code>/Ai4bayescode</code> or <code>$Ai4bayescode</code>.</li>
-        <li>Other coding agents: ask the agent to read <code>AI4BayesCode/start.md</code>.</li>
-      </ul>
+    <p class="subtitle install__note">In your coding agent, start AI4BayesCode:</p>
+
+    <div class="install install--one">
+      <div class="install__card" data-switch="agent">
+        <div class="lang-toggle switch__btns">
+          <button type="button" class="lang-btn is-active" aria-pressed="true" data-switch-btn="claude">Claude Code</button>
+          <button type="button" class="lang-btn" aria-pressed="false" data-switch-btn="codex">Codex</button>
+          <button type="button" class="lang-btn" aria-pressed="false" data-switch-btn="other">Cursor and others</button>
+        </div>
+
+        <div data-switch-panel="claude">
+          <p class="install__text">Type <code>/AI4BayesCode</code>.</p>
+        </div>
+
+        <div class="is-hidden" data-switch-panel="codex">
+          <p class="install__text">Type <code>/Ai4bayescode</code> or <code>$Ai4bayescode</code>.</p>
+        </div>
+
+        <div class="is-hidden" data-switch-panel="other">
+          <p class="install__text">Ask the agent to read <code>AI4BayesCode/start.md</code>.</p>
+        </div>
+      </div>
     </div>
 
     <p class="subtitle install__note">
@@ -463,39 +479,6 @@ AI4BayesCode.generate(<span class="lit">"y ~ N(Xbeta, sigma^2) with Jeffreys pri
   </div>
 </section>
 
-<hr class="divider" />
-
-<!-- ===== UPDATE OR FIX ===== -->
-<section class="section" id="update">
-  <div class="container">
-    <p class="eyebrow">Troubleshooting</p>
-    <h3 class="mt-1">Update or fix the install</h3>
-
-    <div class="subtitle install__note">
-      <ul style="margin:0;">
-        <li>To update the skill, run the Step 1 commands again. If you used <code>git clone</code>, run
-          <code>git pull</code> in the <code>AI4BayesCode</code> folder.</li>
-        <li>To update the R package, run <code>remotes::install_git()</code> from Step 2
-          again.</li>
-        <li>To update the Python package, run the pip command from Step 2 again, with
-          <code>--force-reinstall</code> and <code>--no-deps</code> added. Without these flags, a
-          package whose version number has not changed is not reinstalled.</li>
-        <li>If you see an error that git is not found or not recognized, install git. Then open
-          a new terminal and run the Step 1 commands again.</li>
-        <li>If you see another error when you run the Step 1 commands, delete the skill folder
-          and run the commands again. The skill folder is here:
-          <ul>
-            <li>Claude Code: <code>~/.claude/skills/AI4BayesCode</code></li>
-            <li>Codex: <code>~/.agents/skills/AI4BayesCode</code></li>
-          </ul></li>
-        <li>If you used older install instructions, delete the old skill folder first. If you
-          use Codex, also delete the folder <code>~/.codex/skills/AI4BayesCode</code>, or you
-          will see the skill twice. Then run the Step 1 commands.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
 <!-- ===== FOOTER ===== -->
 <footer class="site-foot">
   <div class="container site-foot__inner">
@@ -515,7 +498,8 @@ AI4BayesCode.generate(<span class="lit">"y ~ N(Xbeta, sigma^2) with Jeffreys pri
 <script>
   // Switch cards. A click on a button shows the commands of that button and hides the others.
   // All cards of one group follow the same choice: a click on Python in one R/Python card
-  // switches every R/Python card on the page to Python.
+  // switches every R/Python card on the page to Python, and a click on Codex in Step 1 or
+  // Step 3 switches both cards to Codex. A card without the chosen button keeps its choice.
   (function () {
     var boxes = document.querySelectorAll('[data-switch]');
     // Browsers with scroll anchoring keep the page still when a card above the window changes
@@ -525,6 +509,7 @@ AI4BayesCode.generate(<span class="lit">"y ~ N(Xbeta, sigma^2) with Jeffreys pri
     function choose(group, key) {
       boxes.forEach(function (box) {
         if (box.getAttribute('data-switch') !== group) return;
+        if (!box.querySelector('[data-switch-btn="' + key + '"]')) return;
         box.querySelectorAll('[data-switch-btn]').forEach(function (b) {
           var on = b.getAttribute('data-switch-btn') === key;
           b.classList.toggle('is-active', on);
