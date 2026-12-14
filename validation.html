@@ -20,6 +20,12 @@
     .checks[open] > summary::before { content:'\2212\00a0\00a0'; }
     .checks__list { margin:0; padding:.1rem 1.6rem 1.3rem 2.9rem; font-size:.9rem; }
     .checks__list li { margin:.55rem 0; line-height:1.5; color:rgb(var(--ink-soft)); }
+    /* the numbered checks inside the runtime validation card */
+    .feature ol { margin:.6rem 0 0; padding-left:1.3rem; font-family:'Lora', Georgia, serif; font-size:1rem;
+                  line-height:1.55; color:rgb(var(--ink-soft)); }
+    .feature ol li + li { margin-top:.45rem; }
+    /* below 1100px three cards in a row are too narrow for their text and the list, so they stack */
+    @media (max-width: 1099px) { .feature-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -53,8 +59,8 @@
       and convergence diagnosis.
     </p>
     <p class="hero__lede" style="margin-top:1rem; font-size:1.02rem; color:rgb(var(--ink-soft));">
-      No automated check catches every bug, so you can also cross-check the sampler against an
-      existing implementation that uses the same priors.
+      No automated check catches every bug, so you can also cross-check the sampler against some
+      existing implementations if possible.
     </p>
   </section>
 </header>
@@ -67,24 +73,22 @@
     <p class="eyebrow">Stage 1</p>
     <h2 class="mt-1">Pre-generation validation: get the model right.</h2>
     <p class="subtitle mt-1">
-      Before code generation, you see the parsed model and confirm it. This step is user verification.
-      In the coding agent, it always takes place and cannot be skipped, and no code is generated until
-      you confirm. Every later check compares the code against the parsed model, so this is the only
-      point where a wrongly parsed model can still be caught.
+      Before code generation, the AI agent will parse the model, complete prior specifications and provide
+      confirmation for users to verify.
     </p>
 
     <div class="features-v mt-3">
       <article class="feature-v" data-cat="param">
         <h3 class="feature-v__tagline">Prior completion.</h3>
-        <p class="feature-v__desc">Priors you wrote are used as written, and you are not asked about them again. You are asked about the missing priors one parameter at a time, and for each one you choose from four options: a default weakly informative prior, a prior built from the published literature, a fixed known value, or your own prior. For the literature option, the sources used are shown to you. If you named a distribution but not its numbers, you can leave those numbers adjustable and change them later without regenerating the code.</p>
+        <p class="feature-v__desc">Missing or ambiguous model components are completed interactively with the AI agent. AI4BayesCode presents options including fixed values, default non- or weakly informative priors, and literature-informed priors obtained via LLM-assisted search.</p>
       </article>
       <article class="feature-v" data-cat="semi">
         <h3 class="feature-v__tagline">User verification.</h3>
-        <p class="feature-v__desc">You see the parsed model twice: right after you describe it, to confirm it was parsed correctly, and again after the priors are settled, for the final confirmation. The final confirmation has three views: the model formulas (likelihood and priors), a directed acyclic graph (DAG) of model dependencies, and a table of every parameter with its prior and its proposed built-in block. The table contains the block assignment, and you can ask for a different block on any parameter. After every change, all three views are redrawn. When something is ambiguous, such as two parameterizations of one distribution, you are asked before generation continues.</p>
+        <p class="feature-v__desc">The system provides three structured summaries for user review: (1) model formulas, which make the parsed likelihood and prior specification explicit; (2) a DAG of model dependencies, which visualizes the dependency structure among model components; and (3) a summary table, which gives an overview of the model specification. When ambiguities remain (e.g., different parameterizations of the same distribution), the system explicitly prompts the user for clarification.</p>
       </article>
       <article class="feature-v" data-cat="emp">
         <h3 class="feature-v__tagline">Papers as input.</h3>
-        <p class="feature-v__desc">You can give a paper instead of a natural-language model description. The parsed model from the paper is shown to you for confirmation before any code is generated. Parsing a paper can introduce errors, so user verification matters even more here. If the paper defines several models, you choose which ones to build, and each becomes its own sampler.</p>
+        <p class="feature-v__desc">When a model is hard to describe in natural language, you can input a paper in AI4BayesCode. The agent will parse the model and provide more detailed user verification. If the paper defines several models, you can choose which ones to build, and each becomes its own sampler.</p>
       </article>
     </div>
   </div>
@@ -98,56 +102,38 @@
     <p class="eyebrow">Stage 2</p>
     <h2 class="mt-1">Post-generation validation: check the sampler.</h2>
     <p class="subtitle mt-1">
-      After the sampler is written, it goes through a three-level pipeline, cheapest level first. If a
-      level fails, the AI agent revises the code, and the code is validated again. You set the maximum
-      number of attempts before generation starts, and the default is five. If the only problem is that
-      the chains have not converged yet or mix poorly, they are first re-run five times longer, and that
-      run does not use up an attempt.
+      After the sampler is written, it goes through a three-level pipeline. If a level fails, the AI agent
+      revises the code, and the code is validated again. You can set the maximum number of attempts before
+      generation starts, and the default is five.
     </p>
 
     <div class="feature-grid mt-3">
       <article class="feature" data-cat="param">
         <h3>1 &middot; Syntax validation</h3>
-        <p>The generated C++ has to compile. If the build fails, the agent revises the code, and the code is validated again.</p>
+        <p>The generated C++ has to compile.</p>
       </article>
       <article class="feature" data-cat="semi">
         <h3>2 &middot; Semantic validation</h3>
-        <p>Semantic validation consists of twenty-six checks for bugs that compile and run but still give a wrong posterior, for example a mishandled Jacobian or a wrong distribution parameterization. Most checks are done by reading the generated code. A few compile and run a small test program, such as the check of AI-written gradients against automatic differentiation. Two checks, readapt_NUTS() state-preservation and kernel-control conformance, cannot be settled by reading the code alone, so their behavior is confirmed in the runtime smoke test.</p>
+        <p>Semantic validation consists of twenty-six checks for bugs that compile and run but are still logically incorrect. See below.</p>
       </article>
       <article class="feature" data-cat="emp">
         <h3>3 &middot; Runtime validation</h3>
-        <p>The sampler is run on data simulated from the model. Three checks run in order, and a failure stops the rest. A smoke test of about ten iterations calls every method and catches crashes, non-finite values, and prediction that changes the chain state. Two chains are run, each with 4000 burn-in iterations and 4000 posterior draws, and R-hat and effective sample size (ESS) diagnostics check whether the sampler converges. Posterior predictive checks on the same two chains use Bayesian p-values to test whether the sampler converged to the right posterior. PSIS-LOO is a diagnostic and never fails the sampler on its own.</p>
+        <p>The sampler is run on data simulated from the model. Three checks run in order:</p>
+        <ol>
+          <li>A smoke test of about ten iterations calls every method and catches crashes, non-finite values, and prediction that changes the chain state.</li>
+          <li>Two chains are run on a simulated dataset, each with 4000 burn-in iterations and 4000 posterior draws. R-hat and effective sample size (ESS) diagnostics check whether the sampler converges.</li>
+          <li>Posterior predictive checks on the same two chains use Bayesian p-values to test whether the sampler converged to the right posterior.</li>
+        </ol>
       </article>
     </div>
 
-    <p class="subtitle" style="margin-top:1.5rem;">
-      The smoke test also checks the sampler the way you will use it. The sampler has to build from the
-      data alone, and every other argument must have a default unless it is a modeling choice with no
-      sensible default. Arguments passed by name, in any order, have to reach the right place, and a
-      misspelled name must stop with an error. Every data input can be replaced from outside, and the
-      new value has to stay in place after the next iteration.
-    </p>
 
-    <p class="subtitle" style="margin-top:1.5rem;">
-      When you predict with new values for only some inputs, the sampler must return every output still
-      reachable in the prediction DAG, and nothing more. An extra output means a missing input was
-      filled in from the training data. Prediction can also use the current draw only, and the smoke
-      test checks both forms. For linear differential equations with constant coefficients, the sampler
-      must use the exact solution in the library, because a numerical solver&rsquo;s errors distort the
-      posterior.
-    </p>
 
     <p class="subtitle" style="margin-top:1.5rem;">
       Some models use variational blocks instead of MCMC chains, in whole or in part. R-hat does not
       apply to those blocks, so runtime validation measures how close the fitted approximation is to the
       true posterior and grades it as pass, caution, or fail. When a model uses both kinds of block,
       both checks run and both have to pass.
-    </p>
-
-    <p class="subtitle" style="margin-top:1.5rem;">
-      A sampler is never validated against a frequentist fit, because a maximum-likelihood estimate is
-      not a posterior. Comparing with another package or sampler is also discouraged. That package may
-      use different priors, and then the comparison cannot show whether this sampler is correct.
     </p>
 
     <details class="checks">
@@ -181,21 +167,6 @@
         <li>Kernel-control conformance. Controls that hold part of the model fixed while the rest is sampled are present and behave safely. Freezing a name that does not exist, or a block that cannot be frozen, raises an error.</li>
       </ol>
     </details>
-
-    <p class="subtitle" style="margin-top:1.5rem;">
-      The twenty-six checks ship with the library. A contributed block includes its own checks, and they
-      run in addition to these whenever your sampler uses that block.
-    </p>
-
-    <p class="subtitle" style="margin-top:2rem;">
-      The first stage checks that the intended model is the one being fit, and the second checks that
-      the sampler fits it correctly.
-    </p>
-    <p class="subtitle" style="margin-top:1rem;">
-      No validation catches every bug. AI4BayesCode runs inside a coding agent, so the conversation
-      continues after the sampler is generated. You can ask the agent to probe edge cases, read the code
-      with you, and look for anything the automated checks missed.
-    </p>
   </div>
 </section>
 
