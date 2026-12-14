@@ -823,6 +823,10 @@ a.tut-link:hover .tut-link__arrow { color: rgb(var(--accent)); }
   .hero { padding: 4rem 0 3rem; }
   .section { padding: 3.5rem 0; }
 }
+/* below 1100px the homepage title takes four lines, and balance keeps them even */
+@media (max-width: 1099px) {
+  .hero__title { text-wrap: balance; }
+}
 /* the nav links need about 790px at full size and 690px when compact */
 @media (max-width: 820px) {
   .site-nav__links a { padding: .5rem .55rem; font-size: .85rem; }
