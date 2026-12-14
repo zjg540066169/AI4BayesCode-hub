@@ -48,13 +48,13 @@
     <p class="eyebrow hero__eyebrow">Reliability</p>
     <h1 class="hero__title">Validation.</h1>
     <p class="hero__lede">
-      Validation has two stages. Before code generation, you confirm that the parsed model matches the
-      intended model. After code generation, the sampler has to compile, pass checks for bugs that
-      compile and run but give a wrong posterior, and recover the right posterior.
+      Validation has two stages. Before code generation, you confirm the parsed model matches the
+      intended model. After code generation, the sampler has to pass compile, logic checks, and posterior
+      and convergence diagnosis.
     </p>
     <p class="hero__lede" style="margin-top:1rem; font-size:1.02rem; color:rgb(var(--ink-soft));">
-      No automated check catches every bug. Because AI4BayesCode runs inside a coding agent, you can
-      keep checking the sampler after it is generated.
+      No automated check catches every bug, so you can also cross-check the sampler against an
+      existing implementation that uses the same priors.
     </p>
   </section>
 </header>
