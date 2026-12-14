@@ -65,7 +65,6 @@
         <li><a href="#key_status">key_status</a></li>
         <li><a href="#models">models</a></li>
         <li><a href="#generate">generate</a></li>
-        <li><a href="#prompt">prompt</a></li>
         <li><a href="#source">source</a></li>
         <li><a href="#doc">doc</a></li>
         <li><a href="#example">example</a></li>
@@ -230,16 +229,6 @@ Python  AI4BayesCode.generate(model_description=None, *, classname=None, LLM=Non
           <dt>priors</dt>            <dd>How the priors that the model description leaves out are set: <code>"interactive"</code> (you are asked about each one), <code>"noninformative"</code>, <code>"weakly"</code> (weakly informative), or a named list (a dict in Python) that gives the prior of each parameter. Left unset, it is <code>"interactive"</code> in an interactive session and <code>"noninformative"</code> otherwise.</dd>
           <dt>confirm_model</dt>     <dd>With <code>TRUE</code>, you see the parsed model (likelihood, parameters and priors), and the code is written only after you confirm it. With <code>FALSE</code>, the code is written right away. Left unset, it follows <code>interactive</code>.</dd>
         </dl>
-
-        <h3 id="prompt">ai4bayescode_prompt</h3>
-        <p>Build the code-generation prompt without calling the LLM. It is pure and offline, so nothing is sent anywhere and nothing is asked in the console. Use it to inspect or hand-edit exactly what <code>ai4bayescode_generate</code> would send. The function returns the system prompt, the user prompt, the class name, the backend, and the list of skill files that were included.</p>
-        <pre class="api__sig">R       ai4bayescode_prompt(model_description, backend = c("both", "R", "Python"),
-          output_path = "./generated", classname = NULL, priors = "noninformative",
-          max_attempts = 5L, include_skills = FALSE, skills = NULL,
-          confirm_model = FALSE)
-Python  AI4BayesCode.prompt(model_description, *, backend="both",
-          output_path="./generated", classname=None, priors="noninformative",
-          max_attempts=5, include_skills=False, skills=None, confirm_model=False)</pre>
 
         <h3 id="source">ai4bayescode_source</h3>
         <p>Compile the generated <code>.cpp</code> against the bundled library and load it, with no paths to configure. <code>code</code> is either a path to a <code>.cpp</code> file or a string holding the source. R binds the sampler class into the calling environment, so <code>new(MyModel, ...)</code> works straight afterwards. Python returns the imported module, so keep it: <code>mod = AI4BayesCode.source(...)</code>, then <code>mod.MyModel(...)</code>. Set <code>rebuild</code> when you want to force a recompile.</p>
