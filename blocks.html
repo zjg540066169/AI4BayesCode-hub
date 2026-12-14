@@ -201,7 +201,7 @@
               style="fill:rgb(var(--accent) / .07);stroke:rgb(var(--accent));stroke-width:2.4"></rect>
         <rect x="24" y="310" width="512" height="62" rx="5"
               style="fill:none;stroke:rgb(var(--ink));stroke-width:1.3"></rect>
-        <rect x="576" y="158" width="160" height="86" rx="5"
+        <rect x="576" y="158" width="172" height="86" rx="5"
               style="fill:none;stroke:rgb(var(--ink));stroke-width:1.3;stroke-dasharray:4 3"></rect>
 
         <!-- D: parsed model -->
@@ -210,24 +210,23 @@
 
         <!-- A: wrapper -->
         <text x="38" y="110" style="fill:rgb(var(--ink));font-size:13.5px;font-weight:700">Tier A &middot; Wrapper</text>
-        <text x="38" y="128" style="fill:rgb(var(--ink-soft));font-size:11px">Decomposes the parsed model into modular blocks and assembles the</text>
-        <text x="38" y="144" style="fill:rgb(var(--ink-soft));font-size:11px">sampler into runnable C++, R, and Python code.</text>
+        <text x="38" y="128" style="fill:rgb(var(--ink-soft));font-size:11px">Decomposes the parsed model into modular blocks, and assembles the resulting sampler</text>
+        <text x="38" y="144" style="fill:rgb(var(--ink-soft));font-size:11px">into executable code. Exposes interfaces in C++, R, and Python.</text>
 
         <!-- B: block (emphasized) -->
         <text x="38" y="222" style="fill:rgb(var(--accent));font-size:14px;font-weight:700">Tier B &middot; Block</text>
-        <text x="38" y="240" style="fill:rgb(var(--ink));font-size:11px">Pre-validated built-in blocks: NUTS, Gibbs, RJMCMC,</text>
-        <text x="38" y="256" style="fill:rgb(var(--ink));font-size:11px">BART, and more. The unit of sampling.</text>
+        <text x="38" y="240" style="fill:rgb(var(--ink));font-size:11px">Built-in sampling blocks for modular updates, such as NUTS, Gibbs, RJMCMC, and BART.</text>
+        <text x="38" y="256" style="fill:rgb(var(--ink));font-size:11px">Each can be used to define a modular conditional posterior target.</text>
 
         <!-- C: kernel -->
         <text x="38" y="332" style="fill:rgb(var(--ink));font-size:13.5px;font-weight:700">Tier C &middot; Kernel</text>
-        <text x="38" y="350" style="fill:rgb(var(--ink-soft));font-size:11px">Numerical sampling algorithms with existing implementations, such as NUTS</text>
-        <text x="38" y="366" style="fill:rgb(var(--ink-soft));font-size:11px">built on mcmclib, shared across blocks.</text>
+        <text x="38" y="350" style="fill:rgb(var(--ink-soft));font-size:11px">Numerical sampling algorithms with existing implementations, such as mcmclib-based NUTS</text>
+        <text x="38" y="366" style="fill:rgb(var(--ink-soft));font-size:11px">and other kernel-level engines.</text>
 
         <!-- E: examples -->
-        <text x="590" y="181" style="fill:rgb(var(--ink));font-size:12.5px;font-weight:700">Examples</text>
-        <text x="590" y="200" style="fill:rgb(var(--ink-soft));font-size:10.5px">Reference examples</text>
-        <text x="590" y="215" style="fill:rgb(var(--ink-soft));font-size:10.5px">composed of built-in</text>
-        <text x="590" y="230" style="fill:rgb(var(--ink-soft));font-size:10.5px">blocks.</text>
+        <text x="590" y="188" style="fill:rgb(var(--ink));font-size:12.5px;font-weight:700">Examples</text>
+        <text x="590" y="207" style="fill:rgb(var(--ink-soft));font-size:10.5px">Reference examples</text>
+        <text x="590" y="222" style="fill:rgb(var(--ink-soft));font-size:10.5px">composed of built-in blocks.</text>
 
         <!-- vertical flow arrows -->
         <line x1="280" y1="58" x2="280" y2="83" style="stroke:rgb(var(--ink));stroke-width:1.5" marker-end="url(#ah)"></line>
