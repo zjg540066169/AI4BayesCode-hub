@@ -156,22 +156,22 @@ ai4bayescode_diagnose(runs$histories[[1]])             # full diagnostics on one
 import AI4BayesCode
 
 AI4BayesCode.set_key("sk-ant-...",                     # replace with your own API key
-                     provider="anthropic")             # "anthropic" or "openai"
+                     provider = "anthropic")           # "anthropic" or "openai"
 AI4BayesCode.generate(                                 # writes ./generated/MyModel.cpp
     "y ~ N(X beta, sigma^2), beta ~ N(0, 10^2), sigma ~ HalfNormal(0, 1)",
-    LLM="claude-opus-4-8",                             # an Anthropic LLM, see AI4BayesCode.models()
-    effort="high",                                     # an effort level of this LLM
-    classname="MyModel",
-    output_path="./generated")
+    LLM = "claude-opus-4-8",                           # an Anthropic LLM, see AI4BayesCode.models()
+    effort = "high",                                   # an effort level of this LLM
+    classname = "MyModel",
+    output_path = "./generated")
 mod = AI4BayesCode.source("./generated/MyModel.cpp")   # compiles + loads MyModel
 AI4BayesCode.doc(mod.MyModel)                          # which arguments does the constructor take?
 
-# keep_history=True records every iteration, False (the default) keeps only the current draw
-m = mod.MyModel(y, X, rng_seed=1, keep_history=True)   # data first, then name the rest
+# keep_history = True records every iteration, False (the default) keeps only the current draw
+m = mod.MyModel(y, X, rng_seed = 1, keep_history = True)   # data first, then name the rest
 m.step(10000)                                          # run the sampler (treat early draws as burn-in)
 hist = m.get_history()                                 # dict of arrays, one per parameter
 
-AI4BayesCode.diagnose(hist, n_burn=5000)               # drop burn-in, then R-hat, ESS, trace, ACF, density
+AI4BayesCode.diagnose(hist, n_burn = 5000)             # drop burn-in, then R-hat, ESS, trace, ACF, density
 AI4BayesCode.plot_dag(m)                               # model DAG, written to a PNG file
 
 # optional: warm-start from chosen values, then re-tune NUTS if the geometry shifts
@@ -181,8 +181,8 @@ m.readapt_NUTS(500)                                    # re-tune NUTS for 500 it
 
 # run several chains in parallel for cross-chain R-hat / ESS
 runs = AI4BayesCode.run_chains(
-    lambda seed: mod.MyModel(y, X, rng_seed=seed, keep_history=True),
-    n_chains=4, n_burn=5000, n_keep=5000)
+    lambda seed: mod.MyModel(y, X, rng_seed = seed, keep_history = True),
+    n_chains = 4, n_burn = 5000, n_keep = 5000)
 AI4BayesCode.rhat_summary(runs)                        # cross-chain R-hat and ESS
 AI4BayesCode.diagnose(runs[0])                         # full diagnostics on one chain</pre>
         </div>
