@@ -191,7 +191,8 @@ mod = AI4BayesCode.example(<span class="lit">"GaussianLocationScale"</span>)</pr
     <h3 class="step__title">Generate a sampler</h3>
 
     <p class="subtitle install__note">
-      Start R or Python. First, list the supported LLMs and their providers:
+      Start R or Python, and list the supported LLMs. The list shows the name, provider, and
+      effort levels of each LLM.
     </p>
 
     <div class="install install--one">
@@ -214,8 +215,8 @@ AI4BayesCode.models()</pre>
     </div>
 
     <p class="subtitle install__note">
-      Then set your API key and the LLM provider. Run <code>generate()</code> with an LLM from the
-      list and a natural-language model description, for example:
+      Then set your API key, and run <code>generate()</code> with your natural-language model
+      description. In the example, each argument has a comment that explains it.
     </p>
 
     <div class="install install--one">
@@ -226,29 +227,57 @@ AI4BayesCode.models()</pre>
         </div>
 
         <div data-switch-panel="r">
-<pre>ai4bayescode_set_key(<span class="lit">"sk-ant-..."</span>, provider = <span class="lit">"anthropic"</span>)   <span class="com"># replace with your own API key</span>
-ai4bayescode_generate(<span class="lit">"y ~ N(Xbeta, sigma^2) with Jeffreys prior p(sigma^2) propto 1/sigma^2"</span>,
-                      LLM = <span class="lit">"claude-opus-4-8"</span>)</pre>
+<pre>ai4bayescode_set_key(
+  key      = <span class="lit">"sk-ant-..."</span>,   <span class="com"># replace with your own API key</span>
+  provider = <span class="lit">"anthropic"</span>     <span class="com"># "anthropic" or "openai"</span>
+)
+
+ai4bayescode_generate(
+  model_description = <span class="lit">"y ~ N(Xbeta, sigma^2) with Jeffreys prior p(sigma^2) propto 1/sigma^2"</span>,
+  LLM           = <span class="lit">"claude-opus-4-8"</span>,           <span class="com"># a name from ai4bayescode_models()</span>
+  effort        = <span class="lit">"high"</span>,                      <span class="com"># an effort level of this LLM</span>
+  classname     = <span class="lit">"BayesianLinearRegression"</span>,  <span class="com"># the class name of your sampler</span>
+  output_path   = <span class="lit">"generated"</span>,                 <span class="com"># the folder for the generated files</span>
+  backend       = <span class="lit">"both"</span>,                      <span class="com"># load the sampler in "R", "Python", or "both"</span>
+  max_attempts  = 5,                           <span class="com"># the most rounds of testing and fixing</span>
+  priors        = <span class="lit">"interactive"</span>,               <span class="com"># ask about each missing prior</span>
+  confirm_model = TRUE                         <span class="com"># confirm the parsed model before the code is written</span>
+)</pre>
         </div>
 
         <div class="is-hidden" data-switch-panel="py">
-<pre>AI4BayesCode.set_key(<span class="lit">"sk-ant-..."</span>, provider=<span class="lit">"anthropic"</span>)   <span class="com"># replace with your own API key</span>
-AI4BayesCode.generate(<span class="lit">"y ~ N(Xbeta, sigma^2) with Jeffreys prior p(sigma^2) propto 1/sigma^2"</span>,
-                      LLM=<span class="lit">"claude-opus-4-8"</span>)</pre>
+<pre>AI4BayesCode.set_key(
+    key=<span class="lit">"sk-ant-..."</span>,          <span class="com"># replace with your own API key</span>
+    provider=<span class="lit">"anthropic"</span>,      <span class="com"># "anthropic" or "openai"</span>
+)
+
+AI4BayesCode.generate(
+    model_description=<span class="lit">"y ~ N(Xbeta, sigma^2) with Jeffreys prior p(sigma^2) propto 1/sigma^2"</span>,
+    LLM=<span class="lit">"claude-opus-4-8"</span>,                 <span class="com"># a name from AI4BayesCode.models()</span>
+    effort=<span class="lit">"high"</span>,                         <span class="com"># an effort level of this LLM</span>
+    classname=<span class="lit">"BayesianLinearRegression"</span>,  <span class="com"># the class name of your sampler</span>
+    output_path=<span class="lit">"generated"</span>,               <span class="com"># the folder for the generated files</span>
+    backend=<span class="lit">"both"</span>,                        <span class="com"># load the sampler in "R", "Python", or "both"</span>
+    max_attempts=5,                        <span class="com"># the most rounds of testing and fixing</span>
+    priors=<span class="lit">"interactive"</span>,                  <span class="com"># ask about each missing prior</span>
+    confirm_model=True,                    <span class="com"># confirm the parsed model before the code is written</span>
+)</pre>
         </div>
       </div>
     </div>
 
     <p class="subtitle install__note">
-      For an OpenAI API key, use <code>provider = "openai"</code> and an OpenAI LLM from the list.
+      Only <code>model_description</code> is required. If you leave out another argument, you are
+      asked for it in the console. For an OpenAI API key, use <code>provider = "openai"</code> and
+      an OpenAI LLM from the list.
     </p>
     <p class="subtitle install__note">
-      When you run <code>generate()</code>, you answer a few questions, for example which class
-      name and which output folder to use. You are also asked about the priors that are missing
-      from your model description, and you confirm the parsed model before the code is written.
-      At the end, the sampler is saved as a <code>.cpp</code> file in the output folder, together
-      with a usage example in R and/or Python. By default, the output folder is
-      <code>generated/</code>, in your working directory.
+      During the run, you answer a few questions in the console, for example about each prior
+      that is missing from your model description. You also confirm the parsed model before the
+      code is written. The code is then compiled and tested on simulated data, and fixed if a
+      test fails. At the end, the folder <code>generated/</code> in your working directory has
+      the sampler <code>BayesianLinearRegression.cpp</code> and a usage example in R and/or
+      Python.
     </p>
   </div>
 </section>
@@ -263,9 +292,8 @@ AI4BayesCode.generate(<span class="lit">"y ~ N(Xbeta, sigma^2) with Jeffreys pri
     <h3 class="step__title">Load the sampler in R or Python</h3>
 
     <p class="subtitle install__note">
-      In R or Python, load the generated sampler with the correct path. Replace every
-      <code>MyModel</code> with the class name of your sampler. The <code>.cpp</code> file in the
-      output folder has the same name.
+      In R or Python, load the sampler. If you used another class name or output folder in
+      Step&nbsp;3, change them in the code.
     </p>
 
     <div class="install install--one">
@@ -277,14 +305,14 @@ AI4BayesCode.generate(<span class="lit">"y ~ N(Xbeta, sigma^2) with Jeffreys pri
 
         <div data-switch-panel="r">
 <pre>library(AI4BayesCode)
-ai4bayescode_source(<span class="lit">"generated/MyModel.cpp"</span>)
-ai4bayescode_doc(MyModel)</pre>
+ai4bayescode_source(<span class="lit">"generated/BayesianLinearRegression.cpp"</span>)
+ai4bayescode_doc(BayesianLinearRegression)</pre>
         </div>
 
         <div class="is-hidden" data-switch-panel="py">
 <pre>import AI4BayesCode
-mod = AI4BayesCode.source(<span class="lit">"generated/MyModel.cpp"</span>)
-AI4BayesCode.doc(mod.MyModel)</pre>
+mod = AI4BayesCode.source(<span class="lit">"generated/BayesianLinearRegression.cpp"</span>)
+AI4BayesCode.doc(mod.BayesianLinearRegression)</pre>
         </div>
       </div>
     </div>
