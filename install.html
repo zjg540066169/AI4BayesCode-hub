@@ -4,48 +4,64 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Install · AI4BayesCode</title>
-  <meta name="description" content="Install AI4BayesCode in two steps: the skill for your coding agent (Claude Code, Codex, Cursor, …), which generates samplers, then the R or Python package, which runs them." />
+  <meta name="description" content="Install AI4BayesCode step by step: check the C++ compiler, install the skill in your coding agent, install the R or Python package, then generate and load your first sampler." />
   <link rel="icon" href="assets/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="assets/style.css" />
   <style>
-    .install__note { max-width:44rem; margin-top:1.25rem; }
+    /* Every heading, note and card starts at the same left edge as the navigation bar. */
+    .install__note { margin-top:1.25rem; }
+    /* text runs the full width, like the cards; a paragraph never ends with one word alone on its last line */
+    header .subtitle, .install__note, .install__note li, .install__text { text-wrap:pretty; }
+    /* Switch cards: the buttons at the top of a card choose which commands the card shows (like the R/Python switch on the homepage) */
+    .switch__btns { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:1rem; }
+    [data-switch-panel].is-hidden { display:none; }
+    /* R and Python keep the colors that they have on the homepage */
+    .switch__btns .lang-btn.is-active[data-switch-btn="r"]  { background:rgb(var(--c-prob)); border-color:rgb(var(--c-prob)); }
+    .switch__btns .lang-btn.is-active[data-switch-btn="py"] { background:rgb(var(--c-semi)); border-color:rgb(var(--c-semi)); }
     .install__note code { font-family:'IBM Plex Mono',monospace; font-size:.85em; }
+    .install__note ul { margin:.35rem 0 0; padding-left:1.25rem; }
 
-    /* step overview under the page title */
-    .steps { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:.85rem; align-items:stretch; max-width:66rem; margin-top:1.75rem; }
+    /* overview under the page title: one card per stage, each linked to its step */
+    .steps { display:grid; grid-template-columns:1fr auto 1fr auto 1fr auto 1fr; gap:.85rem; align-items:stretch; margin-top:1.75rem; }
     .steps__card { display:block; background:rgb(var(--panel)); border:1px solid rgb(var(--rule)); border-left:3px solid rgb(var(--accent)); border-radius:12px; padding:1.1rem 1.25rem; transition:border-color .2s ease, box-shadow .2s ease; }
     .steps__card:hover { border-color:rgb(var(--accent) / .6); box-shadow:0 8px 30px -12px rgb(var(--accent) / .25); }
     .steps__label { font-family:'Inter',sans-serif; text-transform:uppercase; letter-spacing:.22em; font-size:.68rem; font-weight:600; color:rgb(var(--accent)); }
     .steps__title { font-family:'Lora',Georgia,serif; font-weight:600; font-size:1.15rem; color:rgb(var(--ink)); margin:.3rem 0 .35rem; }
-    .steps__text { margin:0; font-size:.93rem; line-height:1.55; color:rgb(var(--ink-soft)); }
+    .steps__text { margin:0; font-size:.93rem; line-height:1.55; color:rgb(var(--ink-soft)); text-wrap:balance; }
     .steps__arrow { align-self:center; font-size:1.5rem; color:rgb(var(--ink-faint)); }
-
-    /* heading of each step section */
-    .step__head { display:flex; align-items:center; gap:1rem; }
-    .step__num { flex:none; display:inline-flex; align-items:center; justify-content:center; width:2.6rem; height:2.6rem; border-radius:50%; background:rgb(var(--accent)); color:#fff; font-family:'Lora',Georgia,serif; font-weight:700; font-size:1.25rem; }
-    .step__head h3 { margin:.15rem 0 0; }
-
-    .install--two { grid-template-columns:repeat(2, 1fr); }
-    /* Step 1 shows one agent per row, so each install command fits on one line */
-    .install--one { grid-template-columns:1fr; }
-    /* let long command lines scroll inside their card instead of widening the page */
-    .install__card { min-width:0; }
-    .install pre { overflow-x:auto; }
-    /* Step 1 boxes wrap long commands and indent the wrapped part, so it does not look like a new command */
-    #step-1 .install pre { white-space:pre-wrap; overflow-wrap:anywhere; text-indent:2ch hanging each-line; }
-    /* Step 1 comments must not look like part of the command when they wrap */
-    #step-1 .install pre .com { color:rgb(var(--ink-faint)); font-style:italic; }
-
-    @media (max-width: 900px) {
-      .install--two { grid-template-columns:1fr; }
+    /* narrower screens: two cards per row, without arrows */
+    @media (max-width: 1099px) {
+      .steps { grid-template-columns:1fr 1fr; }
+      .steps__arrow { display:none; }
     }
-    @media (max-width: 700px) {
+    @media (max-width: 619px) {
       .steps { grid-template-columns:1fr; }
-      .steps__arrow { transform:rotate(90deg); justify-self:center; }
     }
+
+    /* each step is a short section, so the steps read as one sequence */
+    .section.step { padding:2.5rem 0; }
+    /* a link to a step, for example from an overview card, keeps the step heading below the sticky navigation bar */
+    .section.step { scroll-margin-top:4rem; }
+
+    /* step heading: the step number and the eyebrow on one line, the title below */
+    .step__head { display:flex; align-items:center; gap:.7rem; }
+    .step__num { flex:none; display:inline-flex; align-items:center; justify-content:center; width:2.1rem; height:2.1rem; border-radius:50%; background:rgb(var(--accent)); color:#fff; font-family:'Lora',Georgia,serif; font-weight:700; font-size:1.05rem; }
+    .step__head .eyebrow { margin:0; }
+    .step__title { margin:.8rem 0 0; }
+
+    .install { margin-top:1.5rem; }
+    .install--one { grid-template-columns:1fr; }
+    .install__card { min-width:0; }
+    /* text above or below a code box inside a card */
+    .install__text { margin:.75rem 0 .5rem; font-size:.93rem; line-height:1.55; color:rgb(var(--ink-soft)); }
+    .install__lang + .install__text { margin-top:0; }
+    .install__text ul { margin:.35rem 0 0; padding-left:1.25rem; }
+    /* a command that is too long for its box wraps at a space, and the wrapped part is indented */
+    .install pre { white-space:pre-wrap; overflow-wrap:anywhere; text-indent:2ch hanging each-line; }
+    .install pre .com { color:rgb(var(--ink-faint)); font-style:italic; }
   </style>
 </head>
 <body>
@@ -77,235 +93,255 @@
 <header class="container">
   <section class="section" style="padding-bottom:1.5rem;">
     <p class="eyebrow">Installation</p>
-    <h2 class="mt-1">Get AI4BayesCode running.</h2>
-    <p class="subtitle mt-1" style="max-width:44rem;">
-      First make sure you have a C++ compiler. Then follow two steps: install the skill in your
-      coding agent, where samplers are generated, then install the R or Python package, where
-      you run them.
+    <h2 class="mt-1">Install AI4BayesCode and generate your first sampler.</h2>
+    <p class="subtitle mt-1">
+      Follow the steps in order. In Steps 0 to 2, you install AI4BayesCode. In Steps 3 and 4,
+      you generate your first sampler and load it in R or Python. If you do not use a coding
+      agent, see <a class="accent" href="#other-options">Other options</a>.
     </p>
 
     <div class="steps">
       <a class="steps__card" href="#step-0" data-cat="emp">
-        <div class="steps__label">Step 0 · Prepare</div>
+        <div class="steps__label">Step 0</div>
         <div class="steps__title">C++ compiler</div>
-        <p class="steps__text">Make sure a C++ compiler is installed and set up, because every sampler is compiled on your computer.</p>
+        <p class="steps__text">Make sure that a C++ compiler is installed and set up on your computer.</p>
       </a>
       <div class="steps__arrow" aria-hidden="true">&rarr;</div>
       <a class="steps__card" href="#step-1" data-cat="param">
-        <div class="steps__label">Step 1 · Generate</div>
+        <div class="steps__label">Step 1</div>
         <div class="steps__title">Coding agent skill</div>
-        <p class="steps__text">Describe your model in natural language. The agent writes the sampler and validates it, or designs a new block when none fits. It runs on your coding agent subscription.</p>
+        <p class="steps__text">Install the skill in Claude Code, Codex, or another coding agent.</p>
       </a>
       <div class="steps__arrow" aria-hidden="true">&rarr;</div>
       <a class="steps__card" href="#step-2" data-cat="semi">
-        <div class="steps__label">Step 2 · Run</div>
+        <div class="steps__label">Step 2</div>
         <div class="steps__title">R or Python package</div>
-        <p class="steps__text">Load the generated sampler, run the chains, and check convergence from R or Python.</p>
+        <p class="steps__text">Install the R and/or Python packages that you use to compile and run your sampler.</p>
+      </a>
+      <div class="steps__arrow" aria-hidden="true">&rarr;</div>
+      <a class="steps__card" href="#step-3" data-cat="param">
+        <div class="steps__label">Steps 3 and 4</div>
+        <div class="steps__title">Your first sampler</div>
+        <p class="steps__text">Generate a sampler in your coding agent, and load it in R or Python.</p>
       </a>
     </div>
   </section>
 </header>
 
 <!-- ===== STEP 0: C++ COMPILER ===== -->
-<section class="section" id="step-0" data-cat="emp" style="padding-top:2.5rem;">
+<section class="section step" id="step-0" data-cat="emp">
   <div class="container">
     <div class="step__head">
       <span class="step__num">0</span>
-      <div>
-        <p class="eyebrow" style="margin:0;">Step 0 · Prepare</p>
-        <h3>Make sure you have a C++ compiler</h3>
-      </div>
+      <p class="eyebrow">Step 0</p>
     </div>
+    <h3 class="step__title">Make sure you have a C++ compiler</h3>
 
     <p class="subtitle install__note">
-      AI4BayesCode compiles every sampler on your computer, so a C++ compiler must be
-      installed and set up correctly. For example, R should be able to compile code with
-      Rcpp, and Python should be able to build a module with pybind11.
+      Every sampler is compiled with a C++17 compiler that is installed and set up correctly.
+      For example, if you use R, you should be able to compile code with Rcpp. If you use
+      Python, you should be able to build a module with pybind11.
     </p>
 
     <div class="subtitle install__note">
       <p style="margin:0;">If you do not have one yet, we recommend:</p>
-      <ul style="margin:.35rem 0 0;">
-        <li>macOS: Xcode Command Line Tools. In Terminal, run
-          <code>xcode-select --install</code>.</li>
-        <li>Linux: g++. On Debian or Ubuntu, run
-          <code class="wrap-on-small">sudo apt-get install build-essential</code>.</li>
+      <ul>
+        <li>macOS: run <code>xcode-select --install</code> in Terminal to install the
+          Xcode Command Line Tools.</li>
+        <li>Linux: run <code class="wrap-on-small">sudo apt-get install build-essential</code>
+          on Debian or Ubuntu to install g++. For R, also install the <code>r-base-dev</code>
+          package. For Python, also install the <code>python3-dev</code> and
+          <code>python3-venv</code> packages.</li>
         <li>Windows, for R: the
           <a class="accent" href="https://cran.r-project.org/bin/windows/Rtools/" target="_blank" rel="noopener">Rtools</a>
-          that matches your R version, for example Rtools45 for R 4.5.</li>
+          version that matches your R version, for example Rtools45 for R 4.5.</li>
         <li>Windows, for Python:
           <a class="accent" href="https://cran.r-project.org/bin/windows/Rtools/" target="_blank" rel="noopener">Rtools44</a>
           or newer. You do not need R. If you already use
           <a class="accent" href="https://www.msys2.org" target="_blank" rel="noopener">MSYS2</a>,
           you can use its
           <a class="accent" href="https://github.com/zjg540066169/AI4BayesCode/tree/main/python#system-requirements" target="_blank" rel="noopener">gcc, armadillo, and openblas64 packages</a>
-          instead. On Windows, AI4BayesCode works only with these two.</li>
+          instead. On Windows, only Rtools and MSYS2 are supported.</li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- ===== STEP 1: CODING AGENT ===== -->
-<section class="section" id="step-1" data-cat="param" style="padding-top:2.5rem;">
+<!-- ===== STEP 1: SKILL ===== -->
+<section class="section step" id="step-1" data-cat="param">
   <div class="container">
     <div class="step__head">
       <span class="step__num">1</span>
-      <div>
-        <p class="eyebrow" style="margin:0;">Step 1 · Generate</p>
-        <h3>Install the skill in your coding agent</h3>
-      </div>
+      <p class="eyebrow">Step 1</p>
     </div>
+    <h3 class="step__title">Install the skill in your coding agent</h3>
 
-    <p class="subtitle install__note" style="font-style:italic;">
-      AI4BayesCode runs through a coding agent, for example
-      Claude Code, Cursor, or Codex. A
-      chat-only LLM like ChatGPT can&rsquo;t be used, because the agent must
-      work with files on your computer and run code to validate the sampler it builds.
-    </p>
-    <p class="subtitle install__note" style="font-style:italic;">
-      <strong>On Windows</strong>, run the install commands below in <strong>PowerShell</strong>.
-      They do not work in Command Prompt.
-    </p>
     <p class="subtitle install__note">
-      The repository root <em>is</em> the skill. Install it once, restart, then
-      launch it and describe your model.
+      You can run the following commands in a terminal to install the AI4BayesCode skill for
+      your coding agents (e.g., Claude Code, Codex). A chat-only LLM cannot use AI4BayesCode.
+      Before installation, <a class="accent" href="https://git-scm.com/downloads" target="_blank" rel="noopener">git</a>
+      is required. On Windows, run the commands in PowerShell.
     </p>
 
-    <div class="install install--one mt-3">
-      <div class="install__card" data-cat="param">
-        <div class="install__lang">Claude Code</div>
+    <div class="install install--one">
+      <div class="install__card" data-switch="agent">
+        <div class="lang-toggle switch__btns">
+          <button type="button" class="lang-btn is-active" aria-pressed="true" data-switch-btn="claude">Claude Code</button>
+          <button type="button" class="lang-btn" aria-pressed="false" data-switch-btn="codex">Codex</button>
+          <button type="button" class="lang-btn" aria-pressed="false" data-switch-btn="other">Cursor and others</button>
+          <button type="button" class="lang-btn" aria-pressed="false" data-switch-btn="ask">Ask your agent</button>
+        </div>
+
+        <div data-switch-panel="claude">
 <pre>git init -q <span class="lit">"$HOME/.claude/skills/AI4BayesCode"</span>
-git -C <span class="lit">"$HOME/.claude/skills/AI4BayesCode"</span> pull -q --ff-only https://github.com/zjg540066169/AI4BayesCode.git main
-<span class="com"># Restart Claude Code after installation.</span></pre>
-        <p class="install__note" style="margin-top:.75rem;">Restart Claude Code, then type <code>/AI4BayesCode</code>.</p>
-      </div>
+git -C <span class="lit">"$HOME/.claude/skills/AI4BayesCode"</span> pull -q --ff-only https://github.com/zjg540066169/AI4BayesCode.git main</pre>
+          <p class="install__text">Then restart Claude Code.</p>
+        </div>
 
-      <div class="install__card" data-cat="semi">
-        <div class="install__lang">Codex</div>
+        <div class="is-hidden" data-switch-panel="codex">
 <pre>git init -q <span class="lit">"$HOME/.agents/skills/AI4BayesCode"</span>
-git -C <span class="lit">"$HOME/.agents/skills/AI4BayesCode"</span> pull -q --ff-only https://github.com/zjg540066169/AI4BayesCode.git main
-<span class="com"># Restart Codex after installation.</span></pre>
-        <p class="install__note" style="margin-top:.75rem;">Restart Codex, then type <code>/Ai4bayescode</code> or <code>$Ai4bayescode</code> <span class="muted">(Codex lowercases the skill name, so only the first letter is capitalized)</span>. Some Codex versions do not accept <code>/Ai4bayescode</code>.</p>
-      </div>
+git -C <span class="lit">"$HOME/.agents/skills/AI4BayesCode"</span> pull -q --ff-only https://github.com/zjg540066169/AI4BayesCode.git main</pre>
+          <p class="install__text">Then restart Codex.</p>
+        </div>
 
-      <div class="install__card" data-cat="emp">
-        <div class="install__lang">Other coding agent</div>
+        <div class="is-hidden" data-switch-panel="other">
 <pre>git clone https://github.com/zjg540066169/AI4BayesCode.git</pre>
-        <p class="install__note" style="margin-top:.75rem;">No slash command is needed. Cursor, Windsurf, Cline, aider, or any coding agent (one with local-file &amp; code access) launches by reading <code>start.md</code>, which begins with a choice between generating a sampler and designing a new block. The agent loads the other skill files on demand.</p>
+          <p class="install__text">In a terminal, go to the folder that you open in your coding agent and run this command. You then have an <code>AI4BayesCode</code> folder there.</p>
+        </div>
+
+        <div class="is-hidden" data-switch-panel="ask">
+<pre>Please follow https://ai4bayescode.com/install.html to install AI4BayesCode for me.</pre>
+          <p class="install__text">Paste this prompt into your coding agent. The agent then reads this page and runs the commands for you. Then restart your coding agent.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STEP 2: R / PYTHON PACKAGE ===== -->
+<section class="section step" id="step-2" data-cat="semi">
+  <div class="container">
+    <div class="step__head">
+      <span class="step__num">2</span>
+      <p class="eyebrow">Step 2</p>
+    </div>
+    <h3 class="step__title">Install the R or Python package</h3>
+
+    <p class="subtitle install__note">
+      The R or Python package provides user-friendly functions to compile and run the
+      generated sampler. Install the package for the language that you use, or both.
+    </p>
+
+    <div class="install install--one">
+      <div class="install__card" data-switch="lang">
+        <div class="lang-toggle switch__btns">
+          <button type="button" class="lang-btn is-active" aria-pressed="true" data-switch-btn="r">R</button>
+          <button type="button" class="lang-btn" aria-pressed="false" data-switch-btn="py">Python</button>
+        </div>
+
+        <div data-switch-panel="r">
+          <p class="install__text">You need R 4.0 or newer. Run these commands in the R console:</p>
+<pre>install.packages(c(<span class="lit">"remotes"</span>, <span class="lit">"posterior"</span>))
+remotes::install_git(<span class="lit">"https://github.com/zjg540066169/AI4BayesCode.git"</span>, subdir = <span class="lit">"r-pkg"</span>)</pre>
+          <p class="install__text">Then check the install with a reference example. The example is compiled first, so the check can take about a minute.</p>
+<pre>library(AI4BayesCode)
+ai4bayescode_example(<span class="lit">"GaussianLocationScale"</span>)</pre>
+        </div>
+
+        <div class="is-hidden" data-switch-panel="py">
+          <p class="install__text">You need <a class="accent" href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> 3.11 or newer.</p>
+          <p class="install__text">Then run this command in a terminal:</p>
+<pre>pip install <span class="lit">"git+https://github.com/zjg540066169/AI4BayesCode.git#subdirectory=python"</span></pre>
+          <p class="install__text">Then start Python and check the install with a reference example. The example is compiled first, so the check can take about a minute.</p>
+<pre>import AI4BayesCode
+mod = AI4BayesCode.example(<span class="lit">"GaussianLocationScale"</span>)</pre>
+        </div>
       </div>
     </div>
 
     <p class="subtitle install__note">
-      The commands are the same on macOS, Linux, and Windows, and they require
-      <a class="accent" href="https://git-scm.com/downloads" target="_blank" rel="noopener">git</a>.
-      To update the skill for Claude Code or Codex, run the same commands again.
-      If they report an error, delete the folder and run them again.
-    </p>
-    <p class="subtitle install__note">
-      If you installed AI4BayesCode with the earlier instructions, delete the old
-      <code>AI4BayesCode</code> folder before you install. Codex users should also delete the
-      old copy in <code>.codex/skills</code>, or Codex will show the skill twice.
-    </p>
-
-    <p class="subtitle install__note">
-      Then launch it. Use the command below in Claude Code / Codex,
-      or tell any other coding agent to <em>"Read AI4BayesCode/start.md first"</em>. The agent first
-      asks what you want to
-      do: &ldquo;generate a sampler&rdquo; (compose existing blocks for your model) or
-      &ldquo;design a new block&rdquo; (build a new block for the library). Choose
-      &ldquo;generate a sampler&rdquo;, then describe your model in natural language,
-      using plain typeable text (spell Greek out: <code>beta</code>, <code>sigma</code>):
-    </p>
-<pre class="code-block"><span class="com"># Claude Code: /AI4BayesCode    ·    Codex: /Ai4bayescode or $Ai4bayescode</span>
-<span class="com"># Cursor / other coding agent: "Read AI4BayesCode/start.md first"</span>
-<span class="com"># then choose "generate a sampler", and describe the model:</span>
-y ~ N(Xbeta, sigma^2) with Jeffreys prior p(sigma^2) propto 1/sigma^2</pre>
-    <p class="subtitle install__note">
-      The agent writes the sampler as a <code>.cpp</code> file and validates it.
-      You run it in Step 2. The block-design flow is the other option, for building a new
-      block when no existing block fits. It runs only in a coding agent.
+      If you see no error, the package and the C++ compiler are set up correctly. If you see a
+      compiler error, go back to <a class="accent" href="#step-0">Step 0</a>.
     </p>
   </div>
 </section>
 
-<hr class="divider" />
-
-<!-- ===== STEP 2: R / PYTHON PACKAGE ===== -->
-<section class="section" id="step-2" data-cat="semi">
+<!-- ===== STEP 3: GENERATE ===== -->
+<section class="section step" id="step-3" data-cat="param">
   <div class="container">
     <div class="step__head">
-      <span class="step__num">2</span>
-      <div>
-        <p class="eyebrow" style="margin:0;">Step 2 · Run</p>
-        <h3>Install the R or Python package</h3>
+      <span class="step__num">3</span>
+      <p class="eyebrow">Step 3</p>
+    </div>
+    <h3 class="step__title">Generate a sampler</h3>
+
+    <div class="subtitle install__note">
+      <p style="margin:0;">In your coding agent, start AI4BayesCode:</p>
+      <ul>
+        <li>Claude Code: type <code>/AI4BayesCode</code>.</li>
+        <li>Codex: type <code>/Ai4bayescode</code> or <code>$Ai4bayescode</code>.</li>
+        <li>Other coding agents: ask the agent to read <code>AI4BayesCode/start.md</code>.</li>
+      </ul>
+    </div>
+
+    <p class="subtitle install__note">
+      The agent first asks what you want to do. Choose &ldquo;Generate a sampler&rdquo;, then
+      describe your model in natural language, for example:
+    </p>
+    <div class="install install--one">
+<pre>y ~ N(Xbeta, sigma^2) with Jeffreys prior p(sigma^2) propto 1/sigma^2</pre>
+    </div>
+    <p class="subtitle install__note">
+      Then, follow the agent&rsquo;s instructions to complete the sampler generation
+      interactively. At the end, the agent writes the sampler to a <code>.cpp</code> file and
+      provides a <code>.R</code> or <code>.py</code> file as a usage example.
+    </p>
+  </div>
+</section>
+
+<!-- ===== STEP 4: LOAD ===== -->
+<section class="section step" id="step-4" data-cat="semi">
+  <div class="container">
+    <div class="step__head">
+      <span class="step__num">4</span>
+      <p class="eyebrow">Step 4</p>
+    </div>
+    <h3 class="step__title">Load the sampler in R or Python</h3>
+
+    <p class="subtitle install__note">
+      Start R or Python in the output folder that has your <code>.cpp</code> file. Then load
+      the file with the package from Step 2, as in the code below. Replace every
+      <code>MyModel</code> with the class name of your sampler. If you start R or Python in
+      another folder, use the full path to the file. On Windows, write the path with forward
+      slashes (/).
+    </p>
+
+    <div class="install install--one">
+      <div class="install__card" data-switch="lang">
+        <div class="lang-toggle switch__btns">
+          <button type="button" class="lang-btn is-active" aria-pressed="true" data-switch-btn="r">R</button>
+          <button type="button" class="lang-btn" aria-pressed="false" data-switch-btn="py">Python</button>
+        </div>
+
+        <div data-switch-panel="r">
+<pre>library(AI4BayesCode)
+ai4bayescode_source(<span class="lit">"MyModel.cpp"</span>)
+ai4bayescode_doc(MyModel)</pre>
+        </div>
+
+        <div class="is-hidden" data-switch-panel="py">
+<pre>import AI4BayesCode
+mod = AI4BayesCode.source(<span class="lit">"MyModel.cpp"</span>)
+AI4BayesCode.doc(mod.MyModel)</pre>
+        </div>
       </div>
     </div>
 
     <p class="subtitle install__note">
-      The package loads the sampler the agent wrote, runs the chains, and checks convergence.
-      It ships self-contained, with the C++ headers inside. The sampler is compiled against the
-      bundled AI4BayesCode library, so you never have to point the compiler at the AI4BayesCode header folder by hand.
-    </p>
-
-    <div class="install install--two mt-3">
-      <div class="install__card" data-cat="param">
-        <div class="install__lang">R</div>
-<pre><span class="com"># requires a C++17 compiler + Rcpp, RcppArmadillo</span>
-<span class="com"># (on Windows: the Rtools that matches your R version)</span>
-remotes::install_git(
-  <span class="lit">"https://github.com/zjg540066169/AI4BayesCode.git"</span>,
-  subdir = <span class="lit">"r-pkg"</span>
-)
-<span class="com"># optional: posterior and bayesplot for the diagnostics,</span>
-<span class="com"># igraph for plot_dag(), jsonlite for contributed blocks</span>
-install.packages(c(<span class="lit">"posterior"</span>, <span class="lit">"bayesplot"</span>, <span class="lit">"igraph"</span>, <span class="lit">"jsonlite"</span>))
-
-<span class="com"># then run the sampler the agent wrote:</span>
-library(AI4BayesCode)
-ai4bayescode_source(<span class="lit">"./generated/MyModel.cpp"</span>)   <span class="com"># compile + load</span>
-ai4bayescode_doc(MyModel)   <span class="com"># which arguments does the constructor take?</span>
-runs &lt;- ai4bayescode_run_chains(
-  function(seed) new(MyModel, y, X, rng_seed = as.integer(seed),
-                     keep_history = TRUE),
-  n_chains = 4, n_burn = 5000, n_keep = 5000)
-ai4bayescode_rhat_summary(runs)   <span class="com"># cross-chain R-hat and ESS</span></pre>
-      </div>
-
-      <div class="install__card" data-cat="semi">
-        <div class="install__lang">Python</div>
-<pre><span class="com"># Python &gt;= 3.11, a C++17 compiler, and the Armadillo headers:</span>
-<span class="com">#   macOS: brew install armadillo</span>
-<span class="com">#   Debian / Ubuntu: apt-get install libarmadillo-dev</span>
-<span class="com">#   Windows: Rtools, or MSYS2 (see Step 0)</span>
-pip install <span class="lit">"git+https://github.com/zjg540066169/AI4BayesCode.git#subdirectory=python"</span>
-<span class="com"># or, without git:</span>
-pip install <span class="lit">"https://github.com/zjg540066169/AI4BayesCode/archive/refs/heads/main.zip#subdirectory=python"</span>
-
-<span class="com"># then, in Python, run the sampler the agent wrote:</span>
-import AI4BayesCode
-mod = AI4BayesCode.source(<span class="lit">"./generated/MyModel.cpp"</span>)   <span class="com"># compile + load</span>
-AI4BayesCode.doc(mod.MyModel)   <span class="com"># which arguments does the constructor take?</span>
-runs = AI4BayesCode.run_chains(
-    lambda s: mod.MyModel(y, X, rng_seed=s, keep_history=True),
-    n_chains=4, n_burn=5000, n_keep=5000)
-AI4BayesCode.rhat_summary(runs)   <span class="com"># cross-chain R-hat and ESS</span></pre>
-      </div>
-    </div>
-
-    <p class="subtitle install__note">
-      Replace <code>MyModel</code> with the class name of your sampler and <code>y, X</code>
-      with its data arguments. To see both, run <code>ai4bayescode_doc()</code> in R or
-      <code>AI4BayesCode.doc()</code> in Python. To try the package before generating
-      anything, load a reference example: <code class="wrap-on-small">ai4bayescode_example("GaussianLocationScale")</code>. The
-      <a class="accent" href="tutorial-generate-and-run.html">tutorial</a> shows a full
-      run, and the <a class="accent" href="api.html">API</a> page lists every function.
-    </p>
-
-    <p class="subtitle install__note">
-      Beyond the built-in blocks, you can also use contributed blocks made by other
-      users, which work the same way as built-in ones. See the
-      <a class="accent" href="blocks.html#contrib">Blocks</a> page for the catalog and how to
-      install them.
+      In the output of <code>doc()</code>, you see the constructor arguments, the methods, a
+      description of your sampler, and a short example. To run MCMC chains and check convergence, follow the
+      <a class="accent" href="tutorial-generate-and-run.html">tutorial</a>. For the full list of
+      functions, see the <a class="accent" href="api.html">API</a> page.
     </p>
   </div>
 </section>
@@ -316,67 +352,147 @@ AI4BayesCode.rhat_summary(runs)   <span class="com"># cross-chain R-hat and ESS<
 <section class="section" id="other-options">
   <div class="container">
     <p class="eyebrow">Other options</p>
-    <h3 class="mt-1">Generate from R or Python, without a coding agent</h3>
+    <h3 class="mt-1">Generate a sampler with the R or Python package</h3>
 
     <p class="subtitle install__note">
-      The package from Step 2 can also generate a sampler itself, in place of Step 1. This
-      route has less support than the coding agent: it has no block-design flow, and it calls
-      the LLM with an API key billed per call instead of your subscription.
+      With this option, you skip Steps 1 and 3. You generate the sampler in R or Python, with
+      the package from Step 2. You cannot design a new block this way, because the
+      block-design flow is available only in a coding agent.
+    </p>
+    <p class="subtitle install__note">
+      When you run <code>generate()</code>, you answer a few questions, for example which LLM,
+      which class name, and which output folder to use. At the end, the sampler is saved as a
+      <code>.cpp</code> file in the output folder. By default, the output folder is
+      <code>generated/</code>, in the folder where you started R or Python. Load the file as in
+      <a class="accent" href="#step-4">Step 4</a>.
+    </p>
+    <p class="subtitle install__note">
+      You can call the LLM in two ways. You can use Claude Code with your Claude account, or
+      you can use your own API key from your LLM provider.
     </p>
 
-    <div class="install install--two mt-3">
-      <div class="install__card" data-cat="param">
-        <div class="install__lang">R</div>
-<pre><span class="com"># httr2 is required for generate()</span>
-install.packages(<span class="lit">"httr2"</span>)
+    <h4 class="mt-2">With Claude Code</h4>
+    <p class="subtitle install__note">
+      Install <a class="accent" href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">Claude Code</a>.
+      Then run <code>claude</code> in a terminal, and log in with your Claude account. You need
+      a paid Claude plan to use Claude Code, for example Pro or Max. The usage counts against
+      the account that you logged in with.
+    </p>
+    <p class="subtitle install__note">
+      With Claude Code, you can use only Claude LLMs. You are not asked about priors, and you
+      do not confirm the parsed model before the code is written. A prior that is missing from
+      your natural-language model description is non-informative. To choose the priors and
+      confirm the parsed model, follow Steps 1 and 3, or use an API key.
+    </p>
 
-library(AI4BayesCode)
-ai4bayescode_set_key(<span class="lit">"sk-ant-..."</span>)   <span class="com"># replace "sk-ant-..." with your own API key</span>
-ai4bayescode_generate(
-  <span class="lit">"y ~ N(Xbeta, sigma^2) with Jeffreys prior p(sigma^2) propto 1/sigma^2"</span>)
-<span class="com"># or, instead of set_key, pass the key in the call:</span>
-<span class="com"># ai4bayescode_generate(</span>
-<span class="com">#   "y ~ N(Xbeta, sigma^2) with Jeffreys prior p(sigma^2) propto 1/sigma^2",</span>
-<span class="com">#   API_key = "sk-ant-...")</span></pre>
-      </div>
+    <div class="install install--one">
+      <div class="install__card" data-switch="lang">
+        <div class="lang-toggle switch__btns">
+          <button type="button" class="lang-btn is-active" aria-pressed="true" data-switch-btn="r">R</button>
+          <button type="button" class="lang-btn" aria-pressed="false" data-switch-btn="py">Python</button>
+        </div>
 
-      <div class="install__card" data-cat="semi">
-        <div class="install__lang">Python</div>
+        <div data-switch-panel="r">
+<pre>library(AI4BayesCode)
+ai4bayescode_generate(<span class="lit">"y ~ N(Xbeta, sigma^2) with Jeffreys prior p(sigma^2) propto 1/sigma^2"</span>)</pre>
+        </div>
+
+        <div class="is-hidden" data-switch-panel="py">
 <pre>import AI4BayesCode
-AI4BayesCode.set_key(<span class="lit">"sk-ant-..."</span>)   <span class="com"># replace "sk-ant-..." with your own API key</span>
-AI4BayesCode.generate(
-    <span class="lit">"y ~ N(Xbeta, sigma^2) with Jeffreys prior p(sigma^2) propto 1/sigma^2"</span>)
-<span class="com"># or, instead of set_key, pass the key in the call:</span>
-<span class="com"># AI4BayesCode.generate(</span>
-<span class="com">#     "y ~ N(Xbeta, sigma^2) with Jeffreys prior p(sigma^2) propto 1/sigma^2",</span>
-<span class="com">#     API_key="sk-ant-...")</span></pre>
+AI4BayesCode.generate(<span class="lit">"y ~ N(Xbeta, sigma^2) with Jeffreys prior p(sigma^2) propto 1/sigma^2"</span>)</pre>
+        </div>
       </div>
     </div>
 
     <p class="subtitle install__note">
-      <strong><code>"sk-ant-..."</code> is a placeholder.</strong> Replace it with your own API key
-      from your LLM provider (Anthropic or OpenAI). The key must be a real API key billed per call
-      (for Anthropic, an <code>sk-ant-api...</code> key), not a subscription token from
-      <code>claude setup-token</code>, which Anthropic no longer allows on the direct API.
-      <code>ai4bayescode_generate()</code> (R) / <code>AI4BayesCode.generate()</code> (Python)
-      uses that key to write the sampler. Set it once with
-      <code>ai4bayescode_set_key()</code> / <code>AI4BayesCode.set_key()</code>, or pass
-      <code>API_key=</code> to <code>generate()</code> directly. For an OpenAI key, pass
-      <code>provider="openai"</code> to <code>set_key()</code>. Then choose an OpenAI LLM with
-      the <code>LLM</code> argument of <code>generate()</code>. The function
-      <code>ai4bayescode_models()</code> (R) / <code>AI4BayesCode.models()</code> (Python) lists the
-      supported LLMs.
+      Claude Code is used only when no API key is set. If a key is set, for example with
+      <code>set_key()</code> or in the <code>ANTHROPIC_API_KEY</code> environment variable,
+      Anthropic bills each call to this key. During code generation, you may see no output for
+      several minutes. If you see an error that <code>claude</code> is not on the PATH, open a
+      terminal in which you can run <code>claude</code>, and start R or Python there.
+    </p>
+
+    <h4 class="mt-2">With an API key</h4>
+    <p class="subtitle install__note">
+      Set your API key with <code>set_key()</code>, as in the code below. For Anthropic, use an
+      API key that starts with <code>sk-ant-api</code>. Your LLM provider bills each call to the
+      LLM. With an API key, you are asked about the priors that are missing from your model
+      description, and you confirm the parsed model before the code is written. In R, you also
+      need the packages httr2 and jsonlite.
+    </p>
+
+    <div class="install install--one">
+      <div class="install__card" data-switch="lang">
+        <div class="lang-toggle switch__btns">
+          <button type="button" class="lang-btn is-active" aria-pressed="true" data-switch-btn="r">R</button>
+          <button type="button" class="lang-btn" aria-pressed="false" data-switch-btn="py">Python</button>
+        </div>
+
+        <div data-switch-panel="r">
+<pre>install.packages(c(<span class="lit">"httr2"</span>, <span class="lit">"jsonlite"</span>))
+library(AI4BayesCode)
+ai4bayescode_set_key(<span class="lit">"sk-ant-..."</span>)   <span class="com"># replace with your own API key</span>
+ai4bayescode_generate(<span class="lit">"y ~ N(Xbeta, sigma^2) with Jeffreys prior p(sigma^2) propto 1/sigma^2"</span>)</pre>
+        </div>
+
+        <div class="is-hidden" data-switch-panel="py">
+<pre>import AI4BayesCode
+AI4BayesCode.set_key(<span class="lit">"sk-ant-..."</span>)   <span class="com"># replace with your own API key</span>
+AI4BayesCode.generate(<span class="lit">"y ~ N(Xbeta, sigma^2) with Jeffreys prior p(sigma^2) propto 1/sigma^2"</span>)</pre>
+        </div>
+      </div>
+    </div>
+
+    <p class="subtitle install__note" style="text-wrap:wrap;">
+      For an OpenAI API key, pass <code>provider = "openai"</code> to <code>set_key()</code>.
+      Then choose an OpenAI LLM with the <code>LLM</code> argument of&nbsp;<code>generate()</code>.
     </p>
     <p class="subtitle install__note">
-      <code>generate()</code> saves the sampler as a <code>.cpp</code> file. From there, run it
-      exactly as in <a class="accent" href="#step-2">Step 2</a>.
+      To see the supported LLMs, run <code>ai4bayescode_models()</code> in R. In Python, run
+      <code>AI4BayesCode.models()</code>.
     </p>
 
     <h3 class="mt-3">Pure C++</h3>
     <p class="subtitle install__note">
-      Pure-C++ users need a C++17 compiler and the Armadillo linear-algebra library, with BLAS
-      and LAPACK. The bundled <code>include/</code> headers are the rest of the install.
+      To use AI4BayesCode in pure C++, you need a C++17 compiler and the Armadillo
+      linear-algebra library, with BLAS and LAPACK. You also need a copy of the AI4BayesCode
+      repository. For most samplers, you need only the headers in its <code>include/</code>
+      folder. For samplers with BART or Gaussian process blocks, you also need other folders of
+      the repository, so keep the whole repository.
     </p>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ===== UPDATE OR FIX ===== -->
+<section class="section" id="update">
+  <div class="container">
+    <p class="eyebrow">Troubleshooting</p>
+    <h3 class="mt-1">Update or fix the install</h3>
+
+    <div class="subtitle install__note">
+      <ul style="margin:0;">
+        <li>To update the skill, run the Step 1 commands again. If you used <code>git clone</code>, run
+          <code>git pull</code> in the <code>AI4BayesCode</code> folder.</li>
+        <li>To update the R package, run <code>remotes::install_git()</code> from Step 2
+          again.</li>
+        <li>To update the Python package, run the pip command from Step 2 again, with
+          <code>--force-reinstall</code> and <code>--no-deps</code> added. Without these flags, a
+          package whose version number has not changed is not reinstalled.</li>
+        <li>If you see an error that git is not found or not recognized, install git. Then open
+          a new terminal and run the Step 1 commands again.</li>
+        <li>If you see another error when you run the Step 1 commands, delete the skill folder
+          and run the commands again. The skill folder is here:
+          <ul>
+            <li>Claude Code: <code>~/.claude/skills/AI4BayesCode</code></li>
+            <li>Codex: <code>~/.agents/skills/AI4BayesCode</code></li>
+          </ul></li>
+        <li>If you used older install instructions, delete the old skill folder first. If you
+          use Codex, also delete the folder <code>~/.codex/skills/AI4BayesCode</code>, or you
+          will see the skill twice. Then run the Step 1 commands.</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -396,5 +512,41 @@ AI4BayesCode.generate(
   </div>
 </footer>
 
+<script>
+  // Switch cards. A click on a button shows the commands of that button and hides the others.
+  // All cards of one group follow the same choice: a click on Python in one R/Python card
+  // switches every R/Python card on the page to Python.
+  (function () {
+    var boxes = document.querySelectorAll('[data-switch]');
+    // Browsers with scroll anchoring keep the page still when a card above the window changes
+    // height. In other browsers, the clicked button is kept in place by hand.
+    var anchoring = window.CSS && CSS.supports && CSS.supports('overflow-anchor', 'auto');
+
+    function choose(group, key) {
+      boxes.forEach(function (box) {
+        if (box.getAttribute('data-switch') !== group) return;
+        box.querySelectorAll('[data-switch-btn]').forEach(function (b) {
+          var on = b.getAttribute('data-switch-btn') === key;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        box.querySelectorAll('[data-switch-panel]').forEach(function (p) {
+          p.classList.toggle('is-hidden', p.getAttribute('data-switch-panel') !== key);
+        });
+      });
+    }
+
+    boxes.forEach(function (box) {
+      box.querySelectorAll('[data-switch-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var top = btn.getBoundingClientRect().top;
+          choose(box.getAttribute('data-switch'), btn.getAttribute('data-switch-btn'));
+          if (!anchoring) window.scrollBy(0, btn.getBoundingClientRect().top - top);
+        });
+      });
+    });
+  })();
+</script>
+<script src="assets/codewrap.js" defer></script>
 </body>
 </html>
