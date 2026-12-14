@@ -191,8 +191,7 @@ mod = AI4BayesCode.example(<span class="lit">"GaussianLocationScale"</span>)</pr
     <h3 class="step__title">Generate a sampler</h3>
 
     <p class="subtitle install__note">
-      Start R or Python, and set your API key with <code>set_key()</code>. Then run
-      <code>generate()</code> with a natural-language model description, for example:
+      Start R or Python. First, list the supported LLMs and their providers:
     </p>
 
     <div class="install install--one">
@@ -204,33 +203,52 @@ mod = AI4BayesCode.example(<span class="lit">"GaussianLocationScale"</span>)</pr
 
         <div data-switch-panel="r">
 <pre>library(AI4BayesCode)
-ai4bayescode_set_key(<span class="lit">"sk-ant-..."</span>)   <span class="com"># replace with your own API key</span>
-ai4bayescode_generate(<span class="lit">"y ~ N(Xbeta, sigma^2) with Jeffreys prior p(sigma^2) propto 1/sigma^2"</span>)</pre>
+ai4bayescode_models()</pre>
         </div>
 
         <div class="is-hidden" data-switch-panel="py">
 <pre>import AI4BayesCode
-AI4BayesCode.set_key(<span class="lit">"sk-ant-..."</span>)   <span class="com"># replace with your own API key</span>
-AI4BayesCode.generate(<span class="lit">"y ~ N(Xbeta, sigma^2) with Jeffreys prior p(sigma^2) propto 1/sigma^2"</span>)</pre>
+AI4BayesCode.models()</pre>
         </div>
       </div>
     </div>
 
-    <p class="subtitle install__note" style="text-wrap:wrap;">
-      For an OpenAI API key, pass <code>provider = "openai"</code> to <code>set_key()</code>.
-      Then choose an OpenAI LLM with the <code>LLM</code> argument of&nbsp;<code>generate()</code>.
+    <p class="subtitle install__note">
+      Then set your API key and the LLM provider. Run <code>generate()</code> with an LLM from the
+      list and a natural-language model description, for example:
+    </p>
+
+    <div class="install install--one">
+      <div class="install__card" data-switch="lang">
+        <div class="lang-toggle switch__btns">
+          <button type="button" class="lang-btn is-active" aria-pressed="true" data-switch-btn="r">R</button>
+          <button type="button" class="lang-btn" aria-pressed="false" data-switch-btn="py">Python</button>
+        </div>
+
+        <div data-switch-panel="r">
+<pre>ai4bayescode_set_key(<span class="lit">"sk-ant-..."</span>, provider = <span class="lit">"anthropic"</span>)   <span class="com"># replace with your own API key</span>
+ai4bayescode_generate(<span class="lit">"y ~ N(Xbeta, sigma^2) with Jeffreys prior p(sigma^2) propto 1/sigma^2"</span>,
+                      LLM = <span class="lit">"claude-opus-4-8"</span>)</pre>
+        </div>
+
+        <div class="is-hidden" data-switch-panel="py">
+<pre>AI4BayesCode.set_key(<span class="lit">"sk-ant-..."</span>, provider=<span class="lit">"anthropic"</span>)   <span class="com"># replace with your own API key</span>
+AI4BayesCode.generate(<span class="lit">"y ~ N(Xbeta, sigma^2) with Jeffreys prior p(sigma^2) propto 1/sigma^2"</span>,
+                      LLM=<span class="lit">"claude-opus-4-8"</span>)</pre>
+        </div>
+      </div>
+    </div>
+
+    <p class="subtitle install__note">
+      For an OpenAI API key, use <code>provider = "openai"</code> and an OpenAI LLM from the list.
     </p>
     <p class="subtitle install__note">
-      When you run <code>generate()</code>, you answer a few questions, for example which LLM,
-      which class name, and which output folder to use. You are also asked about the priors that
-      are missing from your model description, and you confirm the parsed model before the code
-      is written. At the end, the sampler is saved as a <code>.cpp</code> file in the output
-      folder, together with a usage example in R and/or Python. By default, the output folder is
+      When you run <code>generate()</code>, you answer a few questions, for example which class
+      name and which output folder to use. You are also asked about the priors that are missing
+      from your model description, and you confirm the parsed model before the code is written.
+      At the end, the sampler is saved as a <code>.cpp</code> file in the output folder, together
+      with a usage example in R and/or Python. By default, the output folder is
       <code>generated/</code>, in your working directory.
-    </p>
-    <p class="subtitle install__note">
-      To see the supported LLMs, run <code>ai4bayescode_models()</code> in R. In Python, run
-      <code>AI4BayesCode.models()</code>.
     </p>
   </div>
 </section>
