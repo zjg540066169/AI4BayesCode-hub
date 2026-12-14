@@ -117,9 +117,13 @@
         <p>The whole workflow in R: set your key once, describe the model, compile, run, and read it back. Python is identical, with <code>AI4BayesCode.</code> in front of the package calls and <code>m.method()</code> on the sampler.</p>
         <pre class="api__sig">library(AI4BayesCode)
 
-ai4bayescode_set_key(Sys.getenv("ANTHROPIC_API_KEY"))  # your own key (the package rejects placeholders)
+ai4bayescode_set_key("sk-ant-...",                     # replace with your own API key
+                     provider = "anthropic")           # "anthropic" or "openai"
 ai4bayescode_generate(                                 # writes ./generated/MyModel.cpp
   "y ~ N(X beta, sigma^2), beta ~ N(0, 10^2), sigma ~ HalfNormal(0, 1)",
+  LLM = "claude-opus-4-8",                             # an Anthropic LLM, see ai4bayescode_models()
+  effort = "high",                                     # an effort level of this LLM
+  classname = "MyModel",
   output_path = "./generated")
 ai4bayescode_source("./generated/MyModel.cpp")         # compiles + loads MyModel
 ai4bayescode_doc(MyModel)                              # which arguments does the constructor take?
