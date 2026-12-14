@@ -93,26 +93,43 @@
       Python, you should be able to build a module with pybind11.
     </p>
 
-    <div class="subtitle install__note">
-      <p style="margin:0;">If you do not have one yet, we recommend:</p>
-      <ul>
-        <li>macOS: run <code>xcode-select --install</code> in Terminal to install the
-          Xcode Command Line Tools.</li>
-        <li>Linux: run <code class="wrap-on-small">sudo apt-get install build-essential</code>
-          on Debian or Ubuntu to install g++. For R, also install the <code>r-base-dev</code>
-          package. For Python, also install the <code>python3-dev</code> and
-          <code>python3-venv</code> packages.</li>
-        <li>Windows, for R: the
-          <a class="accent" href="https://cran.r-project.org/bin/windows/Rtools/" target="_blank" rel="noopener">Rtools</a>
-          version that matches your R version, for example Rtools45 for R 4.5.</li>
-        <li>Windows, for Python:
-          <a class="accent" href="https://cran.r-project.org/bin/windows/Rtools/" target="_blank" rel="noopener">Rtools44</a>
-          or newer. You do not need R. If you already use
-          <a class="accent" href="https://www.msys2.org" target="_blank" rel="noopener">MSYS2</a>,
-          you can use its
-          <a class="accent" href="https://github.com/zjg540066169/AI4BayesCode/tree/main/python#system-requirements" target="_blank" rel="noopener">gcc, armadillo, and openblas64 packages</a>
-          instead. On Windows, only Rtools and MSYS2 are supported.</li>
-      </ul>
+    <p class="subtitle install__note">If you do not have one yet, we recommend:</p>
+
+    <div class="install install--one">
+      <div class="install__card" data-switch="os">
+        <div class="lang-toggle switch__btns">
+          <button type="button" class="lang-btn is-active" aria-pressed="true" data-switch-btn="mac">macOS</button>
+          <button type="button" class="lang-btn" aria-pressed="false" data-switch-btn="linux">Linux</button>
+          <button type="button" class="lang-btn" aria-pressed="false" data-switch-btn="win">Windows</button>
+        </div>
+
+        <div data-switch-panel="mac">
+          <p class="install__text">Run <code>xcode-select --install</code> in Terminal to install the
+            Xcode Command Line Tools.</p>
+        </div>
+
+        <div class="is-hidden" data-switch-panel="linux">
+          <p class="install__text">Run <code class="wrap-on-small">sudo apt-get install build-essential</code>
+            on Debian or Ubuntu to install g++. For R, also install the <code>r-base-dev</code>
+            package. For Python, also install the <code>python3-dev</code> and
+            <code>python3-venv</code> packages.</p>
+        </div>
+
+        <div class="is-hidden" data-switch-panel="win">
+          <ul class="install__text">
+            <li>For R: the
+              <a class="accent" href="https://cran.r-project.org/bin/windows/Rtools/" target="_blank" rel="noopener">Rtools</a>
+              version that matches your R version, for example Rtools45 for R 4.5.</li>
+            <li>For Python:
+              <a class="accent" href="https://cran.r-project.org/bin/windows/Rtools/" target="_blank" rel="noopener">Rtools44</a>
+              or newer. You do not need R. If you already use
+              <a class="accent" href="https://www.msys2.org" target="_blank" rel="noopener">MSYS2</a>,
+              you can use its
+              <a class="accent" href="https://github.com/zjg540066169/AI4BayesCode/tree/main/python#system-requirements" target="_blank" rel="noopener">gcc, armadillo, and openblas64 packages</a>
+              instead. On Windows, only Rtools and MSYS2 are supported.</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 </section>

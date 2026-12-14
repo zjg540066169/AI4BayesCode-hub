@@ -50,6 +50,11 @@ a.accent[href^="http"] { color:rgb(var(--c-param)); }
 .install__text { margin:.75rem 0 .5rem; font-size:.93rem; line-height:1.55; color:rgb(var(--ink-soft)); }
 .install__lang + .install__text { margin-top:0; }
 .install__text ul { margin:.35rem 0 0; padding-left:1.25rem; }
+/* a panel that starts with text, such as an operating system in Step 0, has no extra gap under the buttons */
+[data-switch-panel] > .install__text:first-child { margin-top:0; }
+/* a list in a card, such as R and Python under Windows in Step 0 */
+ul.install__text { padding-left:1.25rem; }
+ul.install__text li + li { margin-top:.35rem; }
 /* a command that is too long for its box wraps at a space, and the wrapped part is indented */
 .install pre { white-space:pre-wrap; overflow-wrap:anywhere; text-indent:2ch hanging each-line; }
 .install pre .com { color:rgb(var(--ink-faint)); font-style:italic; }
