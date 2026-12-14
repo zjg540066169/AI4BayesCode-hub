@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Other options · AI4BayesCode</title>
-  <meta name="description" content="Other ways to use AI4BayesCode: generate a sampler with the R or Python package, through Claude Code or an LLM API key, or use the library in pure C++." />
+  <meta name="description" content="Install AI4BayesCode and generate your first sampler with an API key: check the C++ compiler, install the R or Python package, get an API key, then generate and load the sampler." />
   <link rel="icon" href="assets/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,47 +37,165 @@
   </div>
 </nav>
 
-<!-- ===== OTHER OPTIONS ===== -->
+<!-- ===== OTHER OPTIONS: GENERATE A SAMPLER WITH AN API KEY ===== -->
 <header class="container">
-  <section class="section" style="padding-bottom:0;">
+  <section class="section" style="padding-bottom:1.5rem;">
     <p class="eyebrow">Installation</p>
     <h2 class="mt-1">Other options</h2>
+    <p class="subtitle mt-1">
+      With this option, you generate the sampler in R or Python with an API key from your LLM
+      provider. You cannot design a new block this way, because the block-design flow is
+      available only in a coding agent. Follow the steps in order. In Steps 0 to 2, you install
+      AI4BayesCode and get an API key. In Steps 3 and 4, you generate your first sampler and load
+      it.
+    </p>
+
+    <div class="steps">
+      <a class="steps__card" href="#step-0" data-cat="emp">
+        <div class="steps__label">Step 0</div>
+        <div class="steps__title">C++ compiler</div>
+        <p class="steps__text">Make sure that a C++ compiler is installed and set up on your computer.</p>
+      </a>
+      <div class="steps__arrow" aria-hidden="true">&rarr;</div>
+      <a class="steps__card" href="#step-1" data-cat="param">
+        <div class="steps__label">Step 1</div>
+        <div class="steps__title">R or Python package</div>
+        <p class="steps__text">Install the R and/or Python packages that you use to generate, compile, and run your sampler.</p>
+      </a>
+      <div class="steps__arrow" aria-hidden="true">&rarr;</div>
+      <a class="steps__card" href="#step-2" data-cat="semi">
+        <div class="steps__label">Step 2</div>
+        <div class="steps__title">API key</div>
+        <p class="steps__text">Get an API key from Anthropic or OpenAI.</p>
+      </a>
+      <div class="steps__arrow" aria-hidden="true">&rarr;</div>
+      <a class="steps__card" href="#step-3" data-cat="param">
+        <div class="steps__label">Steps 3 and 4</div>
+        <div class="steps__title">Your first sampler</div>
+        <p class="steps__text">Generate a sampler in R or Python, and load it.</p>
+      </a>
+    </div>
   </section>
 </header>
 
-<section class="section" style="padding-top:1.5rem;">
+<!-- ===== STEP 0: C++ COMPILER (the same as Step 0 of install.html; keep both in sync) ===== -->
+<section class="section step" id="step-0" data-cat="emp">
   <div class="container">
-    <h3 class="mt-1">Generate a sampler with the R or Python package</h3>
+    <div class="step__head">
+      <span class="step__num">0</span>
+      <p class="eyebrow">Step 0</p>
+    </div>
+    <h3 class="step__title">Make sure you have a C++ compiler</h3>
 
     <p class="subtitle install__note">
-      With this option, you skip Steps 1 and 3. You generate the sampler in R or Python, with
-      the package from Step 2. You cannot design a new block this way, because the
-      block-design flow is available only in a coding agent.
-    </p>
-    <p class="subtitle install__note">
-      When you run <code>generate()</code>, you answer a few questions, for example which LLM,
-      which class name, and which output folder to use. At the end, the sampler is saved as a
-      <code>.cpp</code> file in the output folder. By default, the output folder is
-      <code>generated/</code>, in the folder where you started R or Python. Load the file as in
-      <a class="accent" href="install.html#step-4">Step 4</a>.
-    </p>
-    <p class="subtitle install__note">
-      You can call the LLM in two ways. You can use Claude Code with your Claude account, or
-      you can use your own API key from your LLM provider.
+      Every sampler is compiled with a C++17 compiler that is installed and set up correctly.
+      For example, if you use R, you should be able to compile code with Rcpp. If you use
+      Python, you should be able to build a module with pybind11.
     </p>
 
-    <h4 class="mt-2">With Claude Code</h4>
+    <div class="subtitle install__note">
+      <p style="margin:0;">If you do not have one yet, we recommend:</p>
+      <ul>
+        <li>macOS: run <code>xcode-select --install</code> in Terminal to install the
+          Xcode Command Line Tools.</li>
+        <li>Linux: run <code class="wrap-on-small">sudo apt-get install build-essential</code>
+          on Debian or Ubuntu to install g++. For R, also install the <code>r-base-dev</code>
+          package. For Python, also install the <code>python3-dev</code> and
+          <code>python3-venv</code> packages.</li>
+        <li>Windows, for R: the
+          <a class="accent" href="https://cran.r-project.org/bin/windows/Rtools/" target="_blank" rel="noopener">Rtools</a>
+          version that matches your R version, for example Rtools45 for R 4.5.</li>
+        <li>Windows, for Python:
+          <a class="accent" href="https://cran.r-project.org/bin/windows/Rtools/" target="_blank" rel="noopener">Rtools44</a>
+          or newer. You do not need R. If you already use
+          <a class="accent" href="https://www.msys2.org" target="_blank" rel="noopener">MSYS2</a>,
+          you can use its
+          <a class="accent" href="https://github.com/zjg540066169/AI4BayesCode/tree/main/python#system-requirements" target="_blank" rel="noopener">gcc, armadillo, and openblas64 packages</a>
+          instead. On Windows, only Rtools and MSYS2 are supported.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STEP 1: R / PYTHON PACKAGE (Step 2 of install.html, plus httr2 and jsonlite in R; keep both in sync) ===== -->
+<section class="section step" id="step-1" data-cat="param">
+  <div class="container">
+    <div class="step__head">
+      <span class="step__num">1</span>
+      <p class="eyebrow">Step 1</p>
+    </div>
+    <h3 class="step__title">Install the R or Python package</h3>
+
     <p class="subtitle install__note">
-      Install <a class="accent" href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">Claude Code</a>.
-      Then run <code>claude</code> in a terminal, and log in with your Claude account. You need
-      a paid Claude plan to use Claude Code, for example Pro or Max. The usage counts against
-      the account that you logged in with.
+      The R or Python package provides user-friendly functions to generate, compile, and run
+      your sampler. Install the package for the language that you use, or both.
     </p>
+
+    <div class="install install--one">
+      <div class="install__card" data-switch="lang">
+        <div class="lang-toggle switch__btns">
+          <button type="button" class="lang-btn is-active" aria-pressed="true" data-switch-btn="r">R</button>
+          <button type="button" class="lang-btn" aria-pressed="false" data-switch-btn="py">Python</button>
+        </div>
+
+        <div data-switch-panel="r">
+          <p class="install__text">You need R 4.0 or newer. Run these commands in the R console:</p>
+<pre>install.packages(c(<span class="lit">"remotes"</span>, <span class="lit">"posterior"</span>, <span class="lit">"httr2"</span>, <span class="lit">"jsonlite"</span>))
+remotes::install_git(<span class="lit">"https://github.com/zjg540066169/AI4BayesCode.git"</span>, subdir = <span class="lit">"r-pkg"</span>)</pre>
+          <p class="install__text">Then check the install with a reference example. The example is compiled first, so the check can take about a minute.</p>
+<pre>library(AI4BayesCode)
+ai4bayescode_example(<span class="lit">"GaussianLocationScale"</span>)</pre>
+        </div>
+
+        <div class="is-hidden" data-switch-panel="py">
+          <p class="install__text">You need <a class="accent" href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> 3.11 or newer.</p>
+          <p class="install__text">Then run this command in a terminal:</p>
+<pre>pip install <span class="lit">"git+https://github.com/zjg540066169/AI4BayesCode.git#subdirectory=python"</span></pre>
+          <p class="install__text">Then start Python and check the install with a reference example. The example is compiled first, so the check can take about a minute.</p>
+<pre>import AI4BayesCode
+mod = AI4BayesCode.example(<span class="lit">"GaussianLocationScale"</span>)</pre>
+        </div>
+      </div>
+    </div>
+
     <p class="subtitle install__note">
-      With Claude Code, you can use only Claude LLMs. You are not asked about priors, and you
-      do not confirm the parsed model before the code is written. A prior that is missing from
-      your natural-language model description is non-informative. To choose the priors and
-      confirm the parsed model, follow Steps 1 and 3, or use an API key.
+      If you see no error, the package and the C++ compiler are set up correctly. If you see a
+      compiler error, go back to <a class="accent" href="#step-0">Step 0</a>.
+    </p>
+  </div>
+</section>
+
+<!-- ===== STEP 2: API KEY ===== -->
+<section class="section step" id="step-2" data-cat="semi">
+  <div class="container">
+    <div class="step__head">
+      <span class="step__num">2</span>
+      <p class="eyebrow">Step 2</p>
+    </div>
+    <h3 class="step__title">Get an API key</h3>
+
+    <p class="subtitle install__note">
+      Get an API key from
+      <a class="accent" href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">Anthropic</a>
+      or <a class="accent" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI</a>.
+      For Anthropic, use an API key that starts with <code>sk-ant-api</code>. Your LLM provider
+      bills each call to the LLM.
+    </p>
+  </div>
+</section>
+
+<!-- ===== STEP 3: GENERATE ===== -->
+<section class="section step" id="step-3" data-cat="param">
+  <div class="container">
+    <div class="step__head">
+      <span class="step__num">3</span>
+      <p class="eyebrow">Step 3</p>
+    </div>
+    <h3 class="step__title">Generate a sampler</h3>
+
+    <p class="subtitle install__note">
+      Start R or Python, and set your API key with <code>set_key()</code>. Then run
+      <code>generate()</code> with a natural-language model description, for example:
     </p>
 
     <div class="install install--one">
@@ -89,43 +207,6 @@
 
         <div data-switch-panel="r">
 <pre>library(AI4BayesCode)
-ai4bayescode_generate(<span class="lit">"y ~ N(Xbeta, sigma^2) with Jeffreys prior p(sigma^2) propto 1/sigma^2"</span>)</pre>
-        </div>
-
-        <div class="is-hidden" data-switch-panel="py">
-<pre>import AI4BayesCode
-AI4BayesCode.generate(<span class="lit">"y ~ N(Xbeta, sigma^2) with Jeffreys prior p(sigma^2) propto 1/sigma^2"</span>)</pre>
-        </div>
-      </div>
-    </div>
-
-    <p class="subtitle install__note">
-      Claude Code is used only when no API key is set. If a key is set, for example with
-      <code>set_key()</code> or in the <code>ANTHROPIC_API_KEY</code> environment variable,
-      Anthropic bills each call to this key. During code generation, you may see no output for
-      several minutes. If you see an error that <code>claude</code> is not on the PATH, open a
-      terminal in which you can run <code>claude</code>, and start R or Python there.
-    </p>
-
-    <h4 class="mt-2">With an API key</h4>
-    <p class="subtitle install__note">
-      Set your API key with <code>set_key()</code>, as in the code below. For Anthropic, use an
-      API key that starts with <code>sk-ant-api</code>. Your LLM provider bills each call to the
-      LLM. With an API key, you are asked about the priors that are missing from your model
-      description, and you confirm the parsed model before the code is written. In R, you also
-      need the packages httr2 and jsonlite.
-    </p>
-
-    <div class="install install--one">
-      <div class="install__card" data-switch="lang">
-        <div class="lang-toggle switch__btns">
-          <button type="button" class="lang-btn is-active" aria-pressed="true" data-switch-btn="r">R</button>
-          <button type="button" class="lang-btn" aria-pressed="false" data-switch-btn="py">Python</button>
-        </div>
-
-        <div data-switch-panel="r">
-<pre>install.packages(c(<span class="lit">"httr2"</span>, <span class="lit">"jsonlite"</span>))
-library(AI4BayesCode)
 ai4bayescode_set_key(<span class="lit">"sk-ant-..."</span>)   <span class="com"># replace with your own API key</span>
 ai4bayescode_generate(<span class="lit">"y ~ N(Xbeta, sigma^2) with Jeffreys prior p(sigma^2) propto 1/sigma^2"</span>)</pre>
         </div>
@@ -143,11 +224,71 @@ AI4BayesCode.generate(<span class="lit">"y ~ N(Xbeta, sigma^2) with Jeffreys pri
       Then choose an OpenAI LLM with the <code>LLM</code> argument of&nbsp;<code>generate()</code>.
     </p>
     <p class="subtitle install__note">
+      When you run <code>generate()</code>, you answer a few questions, for example which LLM,
+      which class name, and which output folder to use. You are also asked about the priors that
+      are missing from your model description, and you confirm the parsed model before the code
+      is written. At the end, the sampler is saved as a <code>.cpp</code> file in the output
+      folder, together with a usage example in R and/or Python. By default, the output folder is
+      <code>generated/</code>, in your working directory.
+    </p>
+    <p class="subtitle install__note">
       To see the supported LLMs, run <code>ai4bayescode_models()</code> in R. In Python, run
       <code>AI4BayesCode.models()</code>.
     </p>
+  </div>
+</section>
 
-    <h3 class="mt-3">Pure C++</h3>
+<!-- ===== STEP 4: LOAD (as Step 4 of install.html) ===== -->
+<section class="section step" id="step-4" data-cat="semi">
+  <div class="container">
+    <div class="step__head">
+      <span class="step__num">4</span>
+      <p class="eyebrow">Step 4</p>
+    </div>
+    <h3 class="step__title">Load the sampler in R or Python</h3>
+
+    <p class="subtitle install__note">
+      In R or Python, load the generated sampler with the correct path. Replace every
+      <code>MyModel</code> with the class name of your sampler. The <code>.cpp</code> file in the
+      output folder has the same name.
+    </p>
+
+    <div class="install install--one">
+      <div class="install__card" data-switch="lang">
+        <div class="lang-toggle switch__btns">
+          <button type="button" class="lang-btn is-active" aria-pressed="true" data-switch-btn="r">R</button>
+          <button type="button" class="lang-btn" aria-pressed="false" data-switch-btn="py">Python</button>
+        </div>
+
+        <div data-switch-panel="r">
+<pre>library(AI4BayesCode)
+ai4bayescode_source(<span class="lit">"generated/MyModel.cpp"</span>)
+ai4bayescode_doc(MyModel)</pre>
+        </div>
+
+        <div class="is-hidden" data-switch-panel="py">
+<pre>import AI4BayesCode
+mod = AI4BayesCode.source(<span class="lit">"generated/MyModel.cpp"</span>)
+AI4BayesCode.doc(mod.MyModel)</pre>
+        </div>
+      </div>
+    </div>
+
+    <p class="subtitle install__note">
+      In the output of <code>doc()</code>, you see the constructor arguments, the methods, a
+      description of your sampler, and a short example. To run MCMC chains and check
+      convergence, see the usage example generated in <a class="accent" href="#step-3">Step 3</a>. For
+      the full list of functions, see the <a class="accent" href="api.html">API</a> page.
+    </p>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ===== PURE C++ ===== -->
+<section class="section" id="pure-cpp">
+  <div class="container">
+    <h3>Pure C++</h3>
     <p class="subtitle install__note">
       To use AI4BayesCode in pure C++, you need a C++17 compiler and the Armadillo
       linear-algebra library, with BLAS and LAPACK. You also need a copy of the AI4BayesCode
