@@ -652,6 +652,7 @@ a.hero__meta-item:hover strong {
 .api__nav li { margin: .35rem 0; }
 .api__nav a {
   color: rgb(var(--ink-soft));
+  text-wrap: balance;
   padding-left: .8rem;
   border-left: 1.5px solid rgb(var(--rule));
   display: block;

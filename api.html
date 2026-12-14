@@ -71,7 +71,6 @@
         <li><a href="#list_examples">list_examples</a></li>
         <li><a href="#list_skills">list_skills</a></li>
         <li><a href="#version">version</a></li>
-        <li><a href="#stream_check">stream_check</a></li>
       </ul>
 
       <div class="api__nav-group">Contributed blocks</div>
@@ -103,7 +102,6 @@
         <li><a href="#run_chains">run_chains</a></li>
         <li><a href="#rhat_summary">rhat_summary</a></li>
         <li><a href="#rhat">rhat / ess_bulk / ess_tail / posterior_summary</a></li>
-        <li><a href="#perf_hint">perf_hint</a></li>
         <li><a href="#paths">include_path / blocks_path / examples_path / skills_path</a></li>
       </ul>
     </aside>
@@ -263,13 +261,6 @@ Python  AI4BayesCode.list_skills()</pre>
         <p>Report the installed AI4BayesCode version. A generated runner records it, so you know which version produced a sampler.</p>
         <pre class="api__sig">R       ai4bayescode_version()
 Python  AI4BayesCode.version()</pre>
-
-        <h3 id="stream_check">ai4bayescode_stream_check</h3>
-        <p>Send a short prompt to the LLM with streaming turned on and print the reply as it arrives, so you can confirm the connection and key work before a full <code>generate</code> run. Only Anthropic keys are supported.</p>
-        <pre class="api__sig">R       ai4bayescode_stream_check(LLM = "claude-opus-4-8", API_key = NULL,
-          effort = NULL, progress = TRUE)
-Python  AI4BayesCode.stream_check(LLM="claude-opus-4-8", API_key=None,
-          effort=None, progress=True)</pre>
       </article>
 
       <article class="api__section" id="available_blocks">
@@ -420,14 +411,8 @@ Python  AI4BayesCode.ess_bulk(samples)
 Python  AI4BayesCode.ess_tail(samples, quantile_lo=0.05, quantile_hi=0.95)
 Python  AI4BayesCode.posterior_summary(samples, prob=0.90, *, chains=False)</pre>
 
-        <h3 id="perf_hint">ai4bayescode_perf_hint</h3>
-        <p><strong>Deprecated.</strong> It prints the per-iteration timing and a hint to move tightly-coupled parameters into a single joint NUTS block. It requires you to compute and pass two numbers that <code>run_chains</code> already returns. Its fixed threshold of half a second per iteration does not scale with the size of the model. The function warns on every call and will be removed, and the generated runners no longer call it. Read the timing off the run object instead. In R, use <code>sum(run$wall)</code>. In Python, use <code>sum(c["wall"] for c in runs)</code>.</p>
-        <pre class="api__sig">R       ai4bayescode_perf_hint(wall_sec, n_sweeps_total, uses_joint_nuts = FALSE,
-          thresholds = list(slow_sweep_sec = 0.5))                       # deprecated
-Python  AI4BayesCode.perf_hint(wall_sec, n_sweeps_total, uses_joint_nuts=False)    # deprecated</pre>
-
         <h3 id="paths">include_path / blocks_path / examples_path / skills_path</h3>
-        <p>Find the files AI4BayesCode ships, and the blocks you have installed. <code>include_path</code> is the C++ header directory that goes on the compile path, and it takes no arguments. <code>examples_path</code> and <code>skills_path</code> point at the reference examples and skill files, and give one a name to get the path to a single item. Those three return an empty string when the target is not there. <code>blocks_path</code> differs from those three. It is your own per-user library of installed contributed blocks at <code>~/.AI4BayesCode/blocks_download/</code>, which is stored outside the package and is shared across R, Python, and C++. These path functions are mainly for build tooling and coding agents.</p>
+        <p>Find the files AI4BayesCode ships, and the blocks you have installed. <code>include_path</code> is the C++ header directory that goes on the compile path, and it takes no arguments. The functions <code>examples_path</code> and <code>skills_path</code> point at the reference examples and skill files, and give one a name to get the path to a single item. Those three return an empty string when the target is not there. <code>blocks_path</code> differs from those three. It is your own per-user library of installed contributed blocks at <code>~/.AI4BayesCode/blocks_download/</code>, which is stored outside the package and is shared across R, Python, and C++. These path functions are mainly used in the block-design flow, when you design a new block.</p>
         <pre class="api__sig">R       ai4bayescode_include_path()
         ai4bayescode_blocks_path(name = NULL)
         ai4bayescode_examples_path(name = NULL)
