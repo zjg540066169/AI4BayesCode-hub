@@ -15,21 +15,20 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
           onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});"></script>
   <style>
-    .tut-prose { max-width: 44rem; }
     .tut-prose h2 { margin-top: 2.75rem; }
     .tut-prose p { font-family: 'Lora', Georgia, serif; font-size: 1.08rem; line-height: 1.65; color: rgb(var(--ink-soft)); margin: 1rem 0 0; }
     .tut-prose code { font-family: 'IBM Plex Mono', monospace; }
     .tut-prose .katex-display { text-align: left; margin: .7rem 0 0; padding: .2rem 0; overflow-x: auto; overflow-y: hidden; }
     .tut-prose .katex { font-size: 1.02em; }
-    .tut-step { max-width: 52rem; margin: 2.4rem 0 .2rem; font-family: 'Inter', sans-serif; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: rgb(var(--accent)); }
-    .tut-say { max-width: 46rem; margin: .5rem 0 0; font-family: 'Lora', Georgia, serif; font-size: 1.04rem; line-height: 1.6; color: rgb(var(--ink-soft)); }
+    .tut-step { margin: 2.4rem 0 .2rem; font-family: 'Inter', sans-serif; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: rgb(var(--accent)); }
+    .tut-say { margin: .5rem 0 0; font-family: 'Lora', Georgia, serif; font-size: 1.04rem; line-height: 1.6; color: rgb(var(--ink-soft)); }
     .tut-say code { font-family: 'IBM Plex Mono', monospace; }
-    .tut-code { max-width: 52rem; margin: .7rem 0 0; background: rgb(var(--sunk)); border: 1px solid rgb(var(--rule)); border-radius: 12px; padding: 1.1rem 1.3rem; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: .84rem; line-height: 1.65; color: rgb(var(--ink)); white-space: pre; overflow-x: auto; }
+    .tut-code { margin: .7rem 0 0; background: rgb(var(--sunk)); border: 1px solid rgb(var(--rule)); border-radius: 12px; padding: 1.1rem 1.3rem; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: .84rem; line-height: 1.65; color: rgb(var(--ink)); white-space: pre; overflow-x: auto; }
     .tut-code .c { color: rgb(var(--ink-faint)); font-style: italic; }
     .tut-prose h3 { margin-top: 2rem; font-size: 1.25rem; }
     .tut-fig { max-width: 52rem; margin: 1.6rem 0 0; }
     .tut-fig img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid rgb(var(--rule)); border-radius: 12px; padding: .9rem; }
-    .tut-fig figcaption { margin-top: .6rem; font-size: .9rem; line-height: 1.55; color: rgb(var(--ink-faint)); max-width: 46rem; }
+    .tut-fig figcaption { margin-top: .6rem; font-size: .9rem; line-height: 1.55; color: rgb(var(--ink-faint)); }
   </style>
 </head>
 <body>
@@ -156,7 +155,7 @@ cor(colMeans(f_draw[keep, ]), f)            <span class="c"># fitted vs true reg
       <p>The same rule covers prediction with no new inputs at all, such as density estimation: the prediction starts from the parameter nodes alone and runs through the whole DAG. When the sampler keeps its history, <code>predict_at</code> returns a prediction for every recorded draw. Otherwise it uses the current draw only.</p>
     </div>
 
-    <p style="max-width:44rem;margin-top:2.5rem;">
+    <p style="margin-top:2.5rem;">
       <a class="btn" href="tutorial.html">&larr; All tutorials</a>
       <a class="btn" href="api.html#ctor">The stateful interface in the API</a>
     </p>

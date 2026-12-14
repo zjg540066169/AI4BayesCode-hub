@@ -194,7 +194,7 @@ Python  AI4BayesCode.prompt(model_description, *, backend="both",
           max_attempts=5, include_skills=False, skills=None, confirm_model=False)</pre>
 
         <h3 id="source">ai4bayescode_source</h3>
-        <p>Compile the generated <code>.cpp</code> against the bundled library and load it, with no paths to configure. <code>code</code> is either a path to a <code>.cpp</code> file or a string holding the source itself. R binds the sampler class into the calling environment, so <code>new(MyModel, ...)</code> works straight afterwards. Python returns the imported module, so keep it: <code>mod = AI4BayesCode.source(...)</code>, then <code>mod.MyModel(...)</code>. Set <code>rebuild</code> when you want to force a recompile.</p>
+        <p>Compile the generated <code>.cpp</code> against the bundled library and load it, with no paths to configure. <code>code</code> is either a path to a <code>.cpp</code> file or a string holding the source. R binds the sampler class into the calling environment, so <code>new(MyModel, ...)</code> works straight afterwards. Python returns the imported module, so keep it: <code>mod = AI4BayesCode.source(...)</code>, then <code>mod.MyModel(...)</code>. Set <code>rebuild</code> when you want to force a recompile.</p>
         <pre class="api__sig">R       ai4bayescode_source(code, rebuild = FALSE, verbose = FALSE,
           extra_cppflags = character(), extra_libs = character(),
           env = parent.frame(), quiet = FALSE)
@@ -245,7 +245,7 @@ Python  AI4BayesCode.stream_check(LLM="claude-opus-4-8", API_key=None,
 Python  AI4BayesCode.available_blocks()</pre>
 
         <h3 id="install_block">ai4bayescode_install_block</h3>
-        <p>Install a contributed block into your library, like <code>install.packages()</code>. It downloads a reviewed bundle from the <a class="accent" href="https://github.com/zjg540066169/AI4BayesCode-hub/tree/main/registry" target="_blank" rel="noopener">hub registry</a> into a fixed per-user library at <code>~/.AI4BayesCode/blocks_download/</code>, shared across R, Python, and C++, and adds the block, with any vendored dependencies, to the compile path, so the next <code>ai4bayescode_source</code> or <code>ai4bayescode_generate</code> can use it. The registry is curated and pre-validated, so installing is a download and version check. Nothing is compiled at install time.</p>
+        <p>Install a contributed block into your library, like <code>install.packages()</code>. It downloads a reviewed bundle from the <a class="accent" href="https://github.com/zjg540066169/AI4BayesCode-hub/tree/main/registry" target="_blank" rel="noopener">hub registry</a> into a fixed per-user library at <code>~/.AI4BayesCode/blocks_download/</code>, shared across R, Python, and C++, and adds the block, with any vendored dependencies, to the compile path, so that the next call to <code>ai4bayescode_source</code> or <code>ai4bayescode_generate</code> can use it. The registry is curated and pre-validated, so installing is a download and version check. Nothing is compiled at install time.</p>
         <pre class="api__sig">R       ai4bayescode_install_block(name, force = FALSE, quiet = FALSE)
 Python  AI4BayesCode.install_block(name, force=False, quiet=False)</pre>
         <dl class="api__params">
@@ -298,7 +298,7 @@ Python  m.set_current({"y": y_new, "X": X_new.ravel(order="F")})
         m.set_current({"sigma": np.array([1.0]), "beta": b0})</pre>
 
         <h3 id="get_history">get_history</h3>
-        <p>Return all recorded draws as a named list of matrices, each <code>(n_draws &times; dim)</code>. Pass the list directly to <code>ai4bayescode_diagnose()</code>.</p>
+        <p>Return all recorded draws as a named list of matrices, each <code>(n_draws &times; dim)</code>. You can pass this list directly to <code>ai4bayescode_diagnose()</code>.</p>
         <pre class="api__sig">R       m$get_history()
 Python  m.get_history()</pre>
 
@@ -384,7 +384,7 @@ Python  AI4BayesCode.ess_tail(samples, quantile_lo=0.05, quantile_hi=0.95)
 Python  AI4BayesCode.posterior_summary(samples, prob=0.90, *, chains=False)</pre>
 
         <h3 id="perf_hint">ai4bayescode_perf_hint</h3>
-        <p><strong>Deprecated.</strong> It prints the per-iteration timing and a hint to move tightly-coupled parameters into a single joint NUTS block. It requires you to compute and pass two numbers that <code>run_chains</code> already returns. Its fixed half-second-per-iteration threshold does not scale with the size of the model. The function warns on every call and will be removed, and the generated runners no longer call it. Read the timing off the run object instead: <code>sum(run$wall)</code> in R, <code>sum(c["wall"] for c in runs)</code> in Python.</p>
+        <p><strong>Deprecated.</strong> It prints the per-iteration timing and a hint to move tightly-coupled parameters into a single joint NUTS block. It requires you to compute and pass two numbers that <code>run_chains</code> already returns. Its fixed threshold of half a second per iteration does not scale with the size of the model. The function warns on every call and will be removed, and the generated runners no longer call it. Read the timing off the run object instead. In R, use <code>sum(run$wall)</code>. In Python, use <code>sum(c["wall"] for c in runs)</code>.</p>
         <pre class="api__sig">R       ai4bayescode_perf_hint(wall_sec, n_sweeps_total, uses_joint_nuts = FALSE,
           thresholds = list(slow_sweep_sec = 0.5))                       # deprecated
 Python  AI4BayesCode.perf_hint(wall_sec, n_sweeps_total, uses_joint_nuts=False)    # deprecated</pre>

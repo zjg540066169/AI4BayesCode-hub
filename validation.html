@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="assets/style.css" />
   <style>
-    .checks { max-width:48rem; margin-top:1.75rem; border:1px solid rgb(var(--ink) / .14);
+    .checks { margin-top:1.75rem; border:1px solid rgb(var(--ink) / .14);
               border-radius:12px; background:rgb(var(--ink) / .015); }
     .checks > summary { cursor:pointer; padding:1rem 1.3rem; font-family:'Inter',sans-serif;
                         font-weight:600; font-size:.95rem; color:rgb(var(--ink)); list-style:none; }
@@ -66,7 +66,7 @@
   <div class="container">
     <p class="eyebrow">Stage 1</p>
     <h2 class="mt-1">Pre-generation validation: get the model right.</h2>
-    <p class="subtitle mt-1" style="max-width:46rem;">
+    <p class="subtitle mt-1">
       Most errors start in the model. Before generating anything, AI4BayesCode
       makes the parsed model explicit and asks you to confirm it. This step is called user verification.
       In the coding agent, it always takes place and cannot be skipped. Nothing is generated until you confirm. Every
@@ -98,7 +98,7 @@
   <div class="container">
     <p class="eyebrow">Stage 2</p>
     <h2 class="mt-1">Post-generation validation: check the sampler.</h2>
-    <p class="subtitle mt-1" style="max-width:46rem;">
+    <p class="subtitle mt-1">
       Once the sampler is written, the system runs a three-level pipeline, cheapest first. If a level
       fails, the AI agent revises the code from the accumulated feedback and validates it again. You set
       the maximum number of attempts before generation starts, and the default is five. When the
@@ -121,7 +121,7 @@
       </article>
     </div>
 
-    <p class="subtitle" style="max-width:46rem; margin-top:1.5rem;">
+    <p class="subtitle" style="margin-top:1.5rem;">
       The smoke test also checks the sampler the way you will use it. The sampler has to build
       from the data alone. Every other argument must have a default value, unless it is a modeling
       choice with no sensible default. Arguments passed by name, in any order, have to reach the
@@ -129,7 +129,7 @@
       data input can be replaced from outside, and the new value has to remain in place after the next step.
     </p>
 
-    <p class="subtitle" style="max-width:46rem; margin-top:1.5rem;">
+    <p class="subtitle" style="margin-top:1.5rem;">
       The same standard applies to prediction. When you predict with new values for only some
       of the inputs, the sampler has to return every output that is still reachable in the prediction DAG.
       It must not return anything more, because an extra output means a missing input was
@@ -141,14 +141,14 @@
       distort the posterior.
     </p>
 
-    <p class="subtitle" style="max-width:46rem; margin-top:1.5rem;">
+    <p class="subtitle" style="margin-top:1.5rem;">
       Some models are fitted with variational blocks instead of MCMC chains, in whole or in part.
       R-hat does not apply to those blocks, so runtime validation measures how close the fitted
       approximation is to the true posterior and grades it as pass, caution, or fail. When a model
       uses both kinds of block, both checks run and both have to pass.
     </p>
 
-    <p class="subtitle" style="max-width:46rem; margin-top:1.5rem;">
+    <p class="subtitle" style="margin-top:1.5rem;">
       Validation never evaluates a sampler by comparing it with a frequentist fit, because a
       maximum-likelihood estimate is not a posterior. Comparing it with another package or
       another sampler is discouraged as well. That package may use different priors, and then
@@ -187,17 +187,17 @@
       </ol>
     </details>
 
-    <p class="subtitle" style="max-width:46rem; margin-top:1.5rem;">
+    <p class="subtitle" style="margin-top:1.5rem;">
       These twenty-six checks come with the library itself. A contributed block
       includes its own checks as well, and those run in addition to these whenever your sampler
       uses that block.
     </p>
 
-    <p class="subtitle" style="max-width:46rem; margin-top:2rem;">
+    <p class="subtitle" style="margin-top:2rem;">
       The two stages complement each other: the first checks that the intended model is being fit, and the
       second checks that the sampler fits it correctly.
     </p>
-    <p class="subtitle" style="max-width:46rem; margin-top:1rem;">
+    <p class="subtitle" style="margin-top:1rem;">
       Even so, no validation catches every bug. That is why AI4BayesCode runs inside a coding
       agent: when the sampler is generated, the conversation does not end. You can keep going and
       ask the agent to probe edge cases, read through the code with you, and search for anything

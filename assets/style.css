@@ -112,6 +112,9 @@ p code, li code {
 p code.cw-split, li code.cw-split { white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 code.cw-split .cw { white-space: nowrap; }
 p code.cw-free, li code.cw-free { white-space: normal; overflow-wrap: anywhere; }
+/* it also keeps each hyphenated word on one line, unless that leaves a long empty stretch */
+.cw-hy { white-space: nowrap; }
+.cw-hy.cw-hy-free { white-space: inherit; }
 
 /* ----- layout ----- */
 .container {
@@ -129,8 +132,13 @@ p code.cw-free, li code.cw-free { white-space: normal; overflow-wrap: anywhere; 
   margin: 0;
 }
 
+/* ----- body text -----
+   Text runs the full width of its column, like the cards. "pretty" keeps a single
+   word off the last line of a paragraph or a heading. */
+h1, h2, h3, h4, p, li, dd, figcaption, .subtitle, .hero__lede { text-wrap: pretty; }
+
 /* ----- news ----- */
-.news-list { list-style: none; margin: 1rem 0 0; padding: 0; max-width: 44rem; }
+.news-list { list-style: none; margin: 1rem 0 0; padding: 0; }
 .news-item { display: flex; gap: 1.1rem; padding: .7rem 0; border-top: 1px solid rgb(var(--rule)); }
 .news-item:first-child { border-top: none; padding-top: .2rem; }
 .news-date { flex: 0 0 6rem; font-family: 'IBM Plex Mono', monospace; font-size: .82rem; color: rgb(var(--ink-faint)); padding-top: .15rem; }
@@ -243,7 +251,6 @@ p code.cw-free, li code.cw-free { white-space: normal; overflow-wrap: anywhere; 
   font-size: clamp(1.15rem, 1.8vw, 1.4rem);
   line-height: 1.55;
   color: rgb(var(--ink-soft));
-  max-width: 44rem;
   margin: 0 0 2rem;
 }
 .hero__lede > p { margin: 0; }
@@ -359,7 +366,6 @@ a.hero__meta-item:hover strong {
   line-height: 1.6;
   color: rgb(var(--ink-soft));
   margin: 0;
-  max-width: 40rem;
 }
 .feature-v__desc code {
   background: rgb(var(--sunk));
@@ -735,7 +741,6 @@ a.hero__meta-item:hover strong {
 
 /* ----- tutorials nav list ----- */
 .tut-list {
-  max-width: 52rem;
   margin-top: 2.5rem;
   display: flex;
   flex-direction: column;
@@ -774,7 +779,6 @@ a.tut-link:hover .tut-link__title { color: rgb(var(--accent)); }
 }
 a.tut-link:hover .tut-link__arrow { color: rgb(var(--accent)); }
 .tut-soon {
-  max-width: 52rem;
   margin-top: 1.5rem;
   font-size: .95rem;
   color: rgb(var(--ink-faint));
