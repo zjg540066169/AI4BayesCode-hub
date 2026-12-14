@@ -1,0 +1,55 @@
+/* Styles of the install pages: install.html and install-other-options.html. */
+/* Every heading, note and card starts at the same left edge as the navigation bar. */
+.install__note { margin-top:1.25rem; }
+/* text runs the full width, like the cards; a paragraph never ends with one word alone on its last line */
+header .subtitle, .install__note, .install__note li, .install__text { text-wrap:pretty; }
+/* Switch cards: the buttons at the top of a card choose which commands the card shows (like the R/Python switch on the homepage) */
+.switch__btns { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:1rem; }
+[data-switch-panel].is-hidden { display:none; }
+/* links to other websites (Rtools, MSYS2, git, PowerShell, Python, ...) are orange in every step;
+   links within the site, such as "Step 0", keep the color of their step */
+a.accent[href^="http"] { color:rgb(var(--c-param)); }
+/* R and Python keep the colors that they have on the homepage */
+.switch__btns .lang-btn.is-active[data-switch-btn="r"]  { background:rgb(var(--c-prob)); border-color:rgb(var(--c-prob)); }
+.switch__btns .lang-btn.is-active[data-switch-btn="py"] { background:rgb(var(--c-semi)); border-color:rgb(var(--c-semi)); }
+.install__note code { font-family:'IBM Plex Mono',monospace; font-size:.85em; }
+.install__note ul { margin:.35rem 0 0; padding-left:1.25rem; }
+
+/* overview under the page title: one card per stage, each linked to its step */
+.steps { display:grid; grid-template-columns:1fr auto 1fr auto 1fr auto 1fr; gap:.85rem; align-items:stretch; margin-top:1.75rem; }
+.steps__card { display:block; background:rgb(var(--panel)); border:1px solid rgb(var(--rule)); border-left:3px solid rgb(var(--accent)); border-radius:12px; padding:1.1rem 1.25rem; transition:border-color .2s ease, box-shadow .2s ease; }
+.steps__card:hover { border-color:rgb(var(--accent) / .6); box-shadow:0 8px 30px -12px rgb(var(--accent) / .25); }
+.steps__label { font-family:'Inter',sans-serif; text-transform:uppercase; letter-spacing:.22em; font-size:.68rem; font-weight:600; color:rgb(var(--accent)); }
+.steps__title { font-family:'Lora',Georgia,serif; font-weight:600; font-size:1.15rem; color:rgb(var(--ink)); margin:.3rem 0 .35rem; }
+.steps__text { margin:0; font-size:.93rem; line-height:1.55; color:rgb(var(--ink-soft)); text-wrap:balance; }
+.steps__arrow { align-self:center; font-size:1.5rem; color:rgb(var(--ink-faint)); }
+/* narrower screens: two cards per row, without arrows */
+@media (max-width: 1099px) {
+  .steps { grid-template-columns:1fr 1fr; }
+  .steps__arrow { display:none; }
+}
+@media (max-width: 619px) {
+  .steps { grid-template-columns:1fr; }
+}
+
+/* each step is a short section, so the steps read as one sequence */
+.section.step { padding:2.5rem 0; }
+/* a link to a step, for example from an overview card, keeps the step heading below the sticky navigation bar */
+.section.step { scroll-margin-top:4rem; }
+
+/* step heading: the step number and the eyebrow on one line, the title below */
+.step__head { display:flex; align-items:center; gap:.7rem; }
+.step__num { flex:none; display:inline-flex; align-items:center; justify-content:center; width:2.1rem; height:2.1rem; border-radius:50%; background:rgb(var(--accent)); color:#fff; font-family:'Lora',Georgia,serif; font-weight:700; font-size:1.05rem; }
+.step__head .eyebrow { margin:0; }
+.step__title { margin:.8rem 0 0; }
+
+.install { margin-top:1.5rem; }
+.install--one { grid-template-columns:1fr; }
+.install__card { min-width:0; }
+/* text above or below a code box inside a card */
+.install__text { margin:.75rem 0 .5rem; font-size:.93rem; line-height:1.55; color:rgb(var(--ink-soft)); }
+.install__lang + .install__text { margin-top:0; }
+.install__text ul { margin:.35rem 0 0; padding-left:1.25rem; }
+/* a command that is too long for its box wraps at a space, and the wrapped part is indented */
+.install pre { white-space:pre-wrap; overflow-wrap:anywhere; text-indent:2ch hanging each-line; }
+.install pre .com { color:rgb(var(--ink-faint)); font-style:italic; }
