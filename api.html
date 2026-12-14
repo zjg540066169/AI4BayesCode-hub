@@ -215,15 +215,20 @@ Python  AI4BayesCode.models()</pre>
           priors = NULL, confirm_model = NULL)
 Python  AI4BayesCode.generate(model_description=None, *, classname=None, LLM=None,
           effort=None, output_path=None, backend=None, API_key=None,
-          max_attempts=None, priors=None, confirm_model=None)</pre>
+          interactive=None, use_cli=False, max_attempts=None, priors=None,
+          confirm_model=None)</pre>
         <dl class="api__params">
           <dt>model_description</dt> <dd>Natural-language model description (text, or a path to a <code>.txt</code>).</dd>
           <dt>classname</dt>         <dd>C++ class name for the generated sampler. Asked interactively if unset, otherwise derived from the model description.</dd>
           <dt>LLM, effort</dt>       <dd>The LLM that writes the sampler, and its effort level. Left unset (<code>NULL</code>/<code>None</code>) they are asked interactively. To see the choices, run <code>ai4bayescode_models()</code>.</dd>
-          <dt>backend</dt>           <dd>Target runtime: <code>"R"</code>, <code>"Python"</code>, or <code>"both"</code>, which builds one dual-module <code>.cpp</code> usable from both and is the default when unset. Asked interactively if unset.</dd>
+          <dt>backend</dt>           <dd>The language of the usage example and of the validation script: <code>"R"</code>, <code>"Python"</code>, or <code>"both"</code>. You can run the generated sampler in both R and Python with any of the three. Asked interactively if unset, with <code>"both"</code> as the default.</dd>
           <dt>output_path</dt>       <dd>Where the generated <code>.cpp</code> is written (default <code>./generated/</code>).</dd>
           <dt>max_attempts</dt>      <dd>Maximum number of attempts at generating and validating the code (default 5). Asked interactively if unset.</dd>
-          <dt>API_key</dt>           <dd>API key for this call. Optional if you used <code>ai4bayescode_set_key</code>.</dd>
+          <dt>API_key</dt>           <dd>API key for this call. Optional if you used <code>ai4bayescode_set_key</code>. With no key, see <code>use_cli</code>.</dd>
+          <dt>use_cli</dt>           <dd>Whether the LLM is called through the <code>claude</code> command of Claude Code. With <code>FALSE</code> (the default), your API key is used when one is set, and <code>claude</code> is used when no key is set. With <code>TRUE</code>, <code>claude</code> is used even when a key is set. Through <code>claude</code>, only Claude models are available, and the usage counts against the account that <code>claude</code> is logged in with, such as a Claude subscription. You are also not asked about the priors or the parsed model, so missing priors are non-informative and the model is not confirmed before the code is written.</dd>
+          <dt>interactive</dt>       <dd>Whether you are asked in the console for the arguments you leave unset. The default is <code>TRUE</code> in an interactive R or Python session.</dd>
+          <dt>priors</dt>            <dd>How the priors that the model description leaves out are set: <code>"interactive"</code> (you are asked about each one), <code>"noninformative"</code>, <code>"weakly"</code> (weakly informative), or a named list (a dict in Python) that gives the prior of each parameter. Left unset, it is <code>"interactive"</code> in an interactive session and <code>"noninformative"</code> otherwise.</dd>
+          <dt>confirm_model</dt>     <dd>With <code>TRUE</code>, you see the parsed model (likelihood, parameters and priors), and the code is written only after you confirm it. With <code>FALSE</code>, the code is written right away. Left unset, it follows <code>interactive</code>.</dd>
         </dl>
 
         <h3 id="prompt">ai4bayescode_prompt</h3>
