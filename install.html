@@ -18,6 +18,8 @@
     /* Switch cards: the buttons at the top of a card choose which commands the card shows (like the R/Python switch on the homepage) */
     .switch__btns { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:1rem; }
     [data-switch-panel].is-hidden { display:none; }
+    /* every text link on this page has the same orange, whatever the color of its step */
+    a.accent { color:rgb(var(--c-param)); }
     /* R and Python keep the colors that they have on the homepage */
     .switch__btns .lang-btn.is-active[data-switch-btn="r"]  { background:rgb(var(--c-prob)); border-color:rgb(var(--c-prob)); }
     .switch__btns .lang-btn.is-active[data-switch-btn="py"] { background:rgb(var(--c-semi)); border-color:rgb(var(--c-semi)); }
@@ -354,7 +356,7 @@ AI4BayesCode.doc(mod.MyModel)</pre>
     <p class="subtitle install__note">
       In the output of <code>doc()</code>, you see the constructor arguments, the methods, a
       description of your sampler, and a short example. To run MCMC chains and check
-      convergence, see the usage example from <a class="accent" href="#step-3">Step 3</a>. For
+      convergence, see the usage example generated in <a class="accent" href="#step-3">Step 3</a>. For
       the full list of functions, see the <a class="accent" href="api.html">API</a> page.
     </p>
   </div>
