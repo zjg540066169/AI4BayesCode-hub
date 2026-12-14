@@ -276,8 +276,8 @@ mod = AI4BayesCode.example(<span class="lit">"GaussianLocationScale"</span>)</pr
     <h3 class="step__title">Load the sampler in R or Python</h3>
 
     <p class="subtitle install__note">
-      Start R or Python, and load the generated sampler with the correct path. Replace every
-      <code>MyModel</code> with the class name of your sampler.
+      Start R or Python, and load the generated sampler. Replace <code>path/to</code> with the folder
+      where your sampler is saved, and <code>YourSampler</code> with its class name.
     </p>
 
     <div class="install install--one">
@@ -289,14 +289,14 @@ mod = AI4BayesCode.example(<span class="lit">"GaussianLocationScale"</span>)</pr
 
         <div data-switch-panel="r">
 <pre>library(AI4BayesCode)
-ai4bayescode_source(<span class="lit">"MyModel.cpp"</span>)
-ai4bayescode_doc(MyModel)</pre>
+ai4bayescode_source(<span class="lit">"path/to/YourSampler.cpp"</span>)
+ai4bayescode_doc(YourSampler)</pre>
         </div>
 
         <div class="is-hidden" data-switch-panel="py">
 <pre>import AI4BayesCode
-mod = AI4BayesCode.source(<span class="lit">"MyModel.cpp"</span>)
-AI4BayesCode.doc(mod.MyModel)</pre>
+mod = AI4BayesCode.source(<span class="lit">"path/to/YourSampler.cpp"</span>)
+AI4BayesCode.doc(mod.YourSampler)</pre>
         </div>
       </div>
     </div>
