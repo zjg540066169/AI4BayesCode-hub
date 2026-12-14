@@ -15,7 +15,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
           onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-  <script defer src="assets/blocks-data.js"></script>
+  <script defer src="assets/blocks-data.js?v=20261214b"></script>
   <style>
     .model-tex .katex-display { text-align:left; margin:.4rem 0 0; }
     .model-tex .katex { font-size:1em; }
@@ -70,6 +70,12 @@
                margin:1.2rem 0 0; border-top:1px solid rgb(var(--ink) / .1); padding-top:1.1rem; font-size:.9rem; }
     .bc-meta dt { color:rgb(var(--ink-faint)); font-weight:600; }
     .bc-meta dd { margin:0; color:rgb(var(--ink-soft)); line-height:1.5; }
+    /* on a phone the label sits above its text, and a long block name may break, so nothing scrolls sideways */
+    @media (max-width: 560px) {
+      .bc-meta { grid-template-columns:minmax(0, 1fr); row-gap:.15rem; }
+      .bc-meta dd + dt { margin-top:.55rem; }
+      .bc-desc, .bc-meta dd, .bex-intro { overflow-wrap:anywhere; }
+    }
     .bc-builtin { margin:1.2rem 0 0; font-size:.85rem; color:rgb(var(--ink-faint)); font-style:italic; }
     .bc-install { margin-top:1.3rem; border-top:1px solid rgb(var(--ink) / .1); padding-top:1.2rem; }
     .bc-install h4 { font-size:.98rem; margin:0; color:rgb(var(--ink)); }
@@ -643,7 +649,8 @@ my_block/
       tags = ['<span class="bc-tag is-kind">Built-in</span>',
               '<span class="bc-tag">' + (b.kind === 'utility' ? 'Helper' : 'Sampling') + '</span>'];
     }
-    var h = '<div class="bc-top"><span class="bc-name">' + esc(b.name) + '</span>'
+    // a long name may break only after an underscore, so it fits a phone screen
+    var h = '<div class="bc-top"><span class="bc-name">' + esc(b.name).replace(/_/g, '_<wbr>') + '</span>'
           + '<div class="bc-tags">' + tags.join('') + '</div></div>';
     var title = contrib ? b.Title : b.title;
     var desc  = contrib ? b.Description : b.description;
@@ -733,8 +740,10 @@ my_block/
 
   // ---- core grid (from window.CORE_BLOCKS, loaded by assets/blocks-data.js) ----
   var coreGrid = document.getElementById('core-grid');
+  // groups and their order follow the built-in blocks table in the paper's supplement
   var GROUP_ORDER = ['Generic transition kernels','Discrete-latent Gibbs','Continuous-conjugate Gibbs',
-    'Data-augmentation Gibbs','Trans-dimensional MH','Bayesian graphical models','Tree-ensemble priors',
+    'Data-augmentation Gibbs','Survival-specific blocks','Trans-dimensional MH',
+    'Specialized algorithms for Bayesian graphical models','Tree-ensemble priors',
     'Variational inference','Tools and helpers'];
   var coreSort = 'group';
   function byName(a, b){ return a.name < b.name ? -1 : a.name > b.name ? 1 : 0; }
