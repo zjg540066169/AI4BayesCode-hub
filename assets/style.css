@@ -246,6 +246,10 @@ h1, h2, h3, h4, p, li, dd, figcaption, .subtitle, .hero__lede { text-wrap: prett
 .hero__eyebrow { margin-bottom: 1.25rem; }
 .hero__title { margin-bottom: 1.25rem; }
 .hero__accent { color: rgb(var(--accent)); font-style: italic; }
+/* Homepage: the title is a little larger than the taglines below it (about 24 to their 20), and the
+   section headings have the size of the taglines. Narrow phones shrink the title to keep it on four lines. */
+.home .hero__title { font-size: clamp(1.5rem, (100vw - 3rem) / 12.9, 1.18 * clamp(1.4rem, 2.6vw, 1.95rem)); }
+.home h2 { font-size: clamp(1.4rem, 2.6vw, 1.95rem); }
 .hero__lede {
   font-family: 'Lora', Georgia, serif;
   font-size: clamp(1.15rem, 1.8vw, 1.4rem);
@@ -838,10 +842,6 @@ a.tut-link:hover .tut-link__arrow { color: rgb(var(--accent)); }
 @media (max-width: 1279px) {
   #examples .example { grid-template-columns: 1fr; }
   #examples .example__side--prompt { border-right: 0; border-bottom: 1px solid rgb(var(--rule)); }
-}
-/* below 1100px the homepage title takes four lines, and balance keeps them even */
-@media (max-width: 1099px) {
-  .hero__title { text-wrap: balance; }
 }
 /* the nav links need about 790px at full size and 690px when compact */
 @media (max-width: 820px) {
